@@ -2,7 +2,7 @@
 <html lang="pt-BR" class="dark">
 <head>
     <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0">
     <title>Th.ONE ROT@116 - Copiloto PRO da Estrada • Gestão Profissional</title>
     
     <!-- Tailwind CSS -->
@@ -53,6 +53,11 @@
             --accent-light: #fbbf24;
             --accent-dark: #d97706;
             --accent-contrast: #070b14;
+        }
+
+        html, body {
+            max-width: 100%;
+            overflow-x: hidden;
         }
 
         /* Proteção contra seleção/cópia fora dos campos de entrada */
@@ -149,7 +154,7 @@
         }
     </style>
 </head>
-<body class="min-h-screen flex flex-col pb-24 md:pb-6 md:pl-64">
+<body class="min-h-screen flex flex-col pb-24 lg:pb-6 lg:pl-64">
 
     <!-- ================= TELA DE BLOQUEIO DEVTOOLS / SEGURANÇA ================= -->
     <div id="security-lock-screen" class="hidden fixed inset-0 z-[100] bg-slate-950/95 backdrop-blur-xl flex flex-col items-center justify-center p-6 text-center">
@@ -220,7 +225,7 @@
                 <div class="w-14 h-14 rounded-2xl bg-amber-500/15 border border-amber-500/40 flex items-center justify-center text-ambar-400 shrink-0">
                     <i data-lucide="key-round" class="w-7 h-7"></i>
                 </div>
-                <div>
+                <div class="min-w-0">
                     <span class="text-[11px] font-bold uppercase tracking-widest text-ambar-400">Ativação Obrigatória</span>
                     <h2 class="text-xl font-extrabold text-white">Licença Th.ONE ROT@116</h2>
                     <p id="license-status-sub" class="text-xs text-slate-400">Este dispositivo ainda não possui uma licença ativa.</p>
@@ -234,8 +239,8 @@
                     <span class="text-[11px] text-ambar-400 font-semibold">Envie ao suporte</span>
                 </div>
                 <div class="flex items-center justify-between gap-2 bg-cabine-900 border border-cabine-800 rounded-xl px-4 py-3">
-                    <span id="modal-device-code" class="font-mono text-lg sm:text-xl font-extrabold tracking-widest text-sky-400">XXXX-XXXX-XXXX</span>
-                    <button type="button" onclick="copiarCodigoDispositivo()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-400 text-xs font-bold flex items-center gap-1.5 transition">
+                    <span id="modal-device-code" class="font-mono text-base sm:text-xl font-extrabold tracking-widest text-sky-400 truncate">XXXX-XXXX-XXXX</span>
+                    <button type="button" onclick="copiarCodigoDispositivo()" class="px-3 py-1.5 rounded-lg bg-sky-500/20 hover:bg-sky-500/30 text-sky-400 text-xs font-bold flex items-center gap-1.5 shrink-0 transition">
                         <i data-lucide="copy" class="w-3.5 h-3.5"></i> Copiar
                     </button>
                 </div>
@@ -244,7 +249,7 @@
             <!-- Campo para colar a chave -->
             <div class="space-y-2">
                 <label class="block text-xs font-bold uppercase text-slate-400">Chave de Ativação (25 caracteres)</label>
-                <input type="text" id="modal-license-input" maxlength="29" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" class="w-full bg-cabine-950 border-2 border-cabine-700 focus:border-ambar-500 rounded-xl px-4 py-4 text-center font-mono text-base sm:text-lg font-extrabold tracking-widest text-emerald-400 uppercase outline-none transition">
+                <input type="text" id="modal-license-input" maxlength="29" placeholder="XXXXX-XXXXX-XXXXX-XXXXX-XXXXX" class="w-full bg-cabine-950 border-2 border-cabine-700 focus:border-ambar-500 rounded-xl px-4 py-4 text-center font-mono text-sm sm:text-lg font-extrabold tracking-widest text-emerald-400 uppercase outline-none transition">
             </div>
 
             <button type="button" onclick="ativarLicencaPeloModal()" class="w-full btn-accent font-extrabold py-4 rounded-2xl flex items-center justify-center gap-2 text-base shadow-lg transition active:scale-95">
@@ -259,25 +264,25 @@
     </div>
 
     <!-- ================= BARRA SUPERIOR (MOBILE & DESKTOP) ================= -->
-    <header class="sticky top-0 z-30 bg-cabine-900/95 backdrop-blur-md border-b border-cabine-800 px-4 py-3 flex items-center justify-between gap-2">
-        <div class="flex items-center gap-3 min-w-0">
-            <div class="w-10 h-10 rounded-xl btn-accent flex items-center justify-center shadow-lg shrink-0">
-                <i data-lucide="truck" class="w-6 h-6 stroke-[2.5]"></i>
+    <header class="sticky top-0 z-30 bg-cabine-900/95 backdrop-blur-md border-b border-cabine-800 px-3 sm:px-5 py-3 flex items-center justify-between gap-2">
+        <div class="flex items-center gap-2.5 sm:gap-3 min-w-0">
+            <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl btn-accent flex items-center justify-center shadow-lg shrink-0">
+                <i data-lucide="truck" class="w-5 h-5 sm:w-6 sm:h-6 stroke-[2.5]"></i>
             </div>
             <div class="min-w-0">
-                <div class="flex items-center gap-2">
-                    <h1 class="font-extrabold text-base sm:text-lg tracking-tight leading-none text-white truncate" id="header-empresa-nome">Th.ONE ROT@116</h1>
-                    <span class="text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-ambar-500/20 text-ambar-400 border border-ambar-500/30 shrink-0">PRO</span>
+                <div class="flex items-center gap-1.5 sm:gap-2">
+                    <h1 class="font-extrabold text-sm sm:text-lg tracking-tight leading-none text-white truncate" id="header-empresa-nome">Th.ONE ROT@116</h1>
+                    <span class="text-[9px] sm:text-[10px] font-extrabold px-1.5 py-0.5 rounded bg-ambar-500/20 text-ambar-400 border border-ambar-500/30 shrink-0">PRO</span>
                 </div>
-                <p class="text-[11px] text-slate-400 font-mono truncate mt-0.5" id="header-empresa-cnpj">CNPJ: Não informado • Viagem Atual</p>
+                <p class="text-[10px] sm:text-[11px] text-slate-400 font-mono truncate mt-0.5" id="header-empresa-cnpj">CNPJ: Não informado • Viagem Atual</p>
             </div>
         </div>
 
-        <div class="flex items-center gap-2 shrink-0">
+        <div class="flex items-center gap-1.5 sm:gap-2 shrink-0">
             <!-- Mini Indicador de Jornada no Topo -->
-            <button onclick="mudarAba('jornada')" class="flex items-center gap-2 bg-cabine-800 hover:bg-cabine-700 border border-cabine-700 px-3 py-1.5 rounded-xl transition active:scale-95">
-                <span id="header-status-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500"></span>
-                <span id="header-timer" class="font-mono text-xs sm:text-sm font-bold text-slate-200">00:00:00</span>
+            <button onclick="mudarAba('jornada')" class="flex items-center gap-1.5 sm:gap-2 bg-cabine-800 hover:bg-cabine-700 border border-cabine-700 px-2.5 sm:px-3 py-1.5 rounded-xl transition active:scale-95">
+                <span id="header-status-dot" class="w-2 h-2 sm:w-2.5 sm:h-2.5 rounded-full bg-slate-500"></span>
+                <span id="header-timer" class="font-mono text-[11px] sm:text-sm font-bold text-slate-200">00:00:00</span>
             </button>
             <!-- Botão Rápido Config -->
             <button onclick="mudarAba('config')" class="p-2 rounded-xl bg-cabine-800 hover:bg-cabine-700 border border-cabine-700 text-slate-300 transition" title="Configurações">
@@ -287,7 +292,7 @@
     </header>
 
     <!-- ================= NAVEGAÇÃO LATERAL (DESKTOP) ================= -->
-    <aside class="hidden md:flex fixed left-0 top-0 bottom-0 w-64 bg-cabine-900 border-r border-cabine-800 flex-col justify-between p-4 z-40">
+    <aside class="hidden lg:flex fixed left-0 top-0 bottom-0 w-64 bg-cabine-900 border-r border-cabine-800 flex-col justify-between p-4 z-40">
         <div class="overflow-y-auto no-scrollbar">
             <div class="flex items-center gap-3 px-2 py-3 mb-4">
                 <div class="w-10 h-10 rounded-xl btn-accent flex items-center justify-center shadow-lg shrink-0">
@@ -344,7 +349,7 @@
     </aside>
 
     <!-- ================= CONTEÚDO PRINCIPAL ================= -->
-    <main class="flex-1 max-w-4xl w-full mx-auto p-4 space-y-6">
+    <main class="flex-1 max-w-5xl w-full mx-auto p-3 sm:p-5 lg:p-6 space-y-5 sm:space-y-6">
 
         <!-- ==================== ABA 1: DASHBOARD / RESUMO ==================== -->
         <section id="tab-painel" class="tab-content space-y-5">
@@ -374,29 +379,29 @@
             </div>
 
             <!-- Card Principal: Lucro Líquido Estimado -->
-            <div class="bg-gradient-to-br from-cabine-800 to-cabine-900 border border-cabine-700 rounded-3xl p-5 sm:p-6 shadow-xl relative overflow-hidden">
-                <div class="flex justify-between items-start">
+            <div class="bg-gradient-to-br from-cabine-800 to-cabine-900 border border-cabine-700 rounded-3xl p-4 sm:p-6 shadow-xl relative overflow-hidden">
+                <div class="flex flex-wrap justify-between items-start gap-2">
                     <div>
                         <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                             <i data-lucide="wallet" class="w-4 h-4 text-ambar-400"></i> Lucro Líquido da Viagem
                         </span>
-                        <div id="dash-lucro-liquido" class="font-mono text-3xl sm:text-4xl font-extrabold text-emerald-400 mt-2 tracking-tight">
+                        <div id="dash-lucro-liquido" class="font-mono text-2xl sm:text-4xl font-extrabold text-emerald-400 mt-2 tracking-tight">
                             R$ 0,00
                         </div>
                     </div>
-                    <div id="dash-badge-margem" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-sm font-bold">
+                    <div id="dash-badge-margem" class="px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs sm:text-sm font-bold">
                         0.0% margem
                     </div>
                 </div>
 
                 <!-- Rota Resumida -->
-                <div class="mt-4 pt-4 border-t border-cabine-700/70 flex flex-wrap items-center justify-between gap-2 text-sm">
-                    <div class="flex items-center gap-2 text-slate-200 font-semibold">
-                        <span id="dash-origem">Origem</span>
-                        <i data-lucide="arrow-right" class="w-4 h-4 text-ambar-400"></i>
-                        <span id="dash-destino">Destino</span>
+                <div class="mt-4 pt-4 border-t border-cabine-700/70 flex flex-wrap items-center justify-between gap-2 text-xs sm:text-sm">
+                    <div class="flex flex-wrap items-center gap-1.5 sm:gap-2 text-slate-200 font-semibold min-w-0">
+                        <span id="dash-origem" class="truncate max-w-[140px] sm:max-w-xs">Origem</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4 text-ambar-400 shrink-0"></i>
+                        <span id="dash-destino" class="truncate max-w-[140px] sm:max-w-xs">Destino</span>
                     </div>
-                    <div class="flex items-center gap-2">
+                    <div class="flex items-center gap-2 shrink-0">
                         <span id="dash-distancia-badge" class="font-mono text-xs bg-cabine-950 px-2.5 py-1 rounded-lg text-slate-300 border border-cabine-700">
                             0 km • 0 eixos
                         </span>
@@ -407,7 +412,7 @@
                 </div>
 
                 <!-- Grid de Métricas Secundárias -->
-                <div class="grid grid-cols-3 gap-2.5 sm:gap-4 mt-5">
+                <div class="grid grid-cols-1 xs:grid-cols-3 sm:grid-cols-3 gap-2.5 sm:gap-4 mt-5">
                     <div class="bg-cabine-950/70 p-3 rounded-2xl border border-cabine-800">
                         <span class="text-[11px] sm:text-xs text-slate-400 block">Frete Bruto</span>
                         <span id="dash-frete-bruto" class="font-mono text-sm sm:text-base font-bold text-white mt-0.5 block">R$ 0,00</span>
@@ -424,7 +429,7 @@
             </div>
 
             <!-- Gráfico Visual de Divisão de Custos -->
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 shadow-lg">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 shadow-lg">
                 <div class="flex items-center justify-between mb-4">
                     <h2 class="font-bold text-base text-white flex items-center gap-2">
                         <i data-lucide="pie-chart" class="w-5 h-5 text-ambar-400"></i> Para onde vai o dinheiro?
@@ -443,44 +448,44 @@
                 <!-- Legenda Detalhada -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-sm">
                     <div class="flex items-center justify-between bg-cabine-800/50 p-3 rounded-xl border border-cabine-800">
-                        <div class="flex items-center gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
                             <span class="w-3.5 h-3.5 rounded-full bg-ambar-500 shrink-0"></span>
-                            <span class="text-slate-300 font-medium">Combustível (Diesel)</span>
+                            <span class="text-slate-300 font-medium truncate">Combustível (Diesel)</span>
                         </div>
-                        <div class="text-right font-mono">
+                        <div class="text-right font-mono shrink-0 ml-2">
                             <span id="leg-diesel-val" class="font-bold text-white block">R$ 0,00</span>
                             <span id="leg-diesel-pct" class="text-xs text-slate-400">0%</span>
                         </div>
                     </div>
 
                     <div class="flex items-center justify-between bg-cabine-800/50 p-3 rounded-xl border border-cabine-800">
-                        <div class="flex items-center gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
                             <span class="w-3.5 h-3.5 rounded-full bg-sky-500 shrink-0"></span>
-                            <span class="text-slate-300 font-medium">Pedágios</span>
+                            <span class="text-slate-300 font-medium truncate">Pedágios</span>
                         </div>
-                        <div class="text-right font-mono">
+                        <div class="text-right font-mono shrink-0 ml-2">
                             <span id="leg-pedagio-val" class="font-bold text-white block">R$ 0,00</span>
                             <span id="leg-pedagio-pct" class="text-xs text-slate-400">0%</span>
                         </div>
                     </div>
 
                     <div class="flex items-center justify-between bg-cabine-800/50 p-3 rounded-xl border border-cabine-800">
-                        <div class="flex items-center gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
                             <span class="w-3.5 h-3.5 rounded-full bg-purple-500 shrink-0"></span>
-                            <span class="text-slate-300 font-medium">Desgaste & Manutenção</span>
+                            <span class="text-slate-300 font-medium truncate">Desgaste & Manutenção</span>
                         </div>
-                        <div class="text-right font-mono">
+                        <div class="text-right font-mono shrink-0 ml-2">
                             <span id="leg-manut-val" class="font-bold text-white block">R$ 0,00</span>
                             <span id="leg-manut-pct" class="text-xs text-slate-400">0%</span>
                         </div>
                     </div>
 
                     <div class="flex items-center justify-between bg-cabine-800/50 p-3 rounded-xl border border-cabine-800">
-                        <div class="flex items-center gap-2.5">
+                        <div class="flex items-center gap-2.5 min-w-0">
                             <span class="w-3.5 h-3.5 rounded-full bg-rose-500 shrink-0"></span>
-                            <span class="text-slate-300 font-medium">Diário / Comissão</span>
+                            <span class="text-slate-300 font-medium truncate">Diário / Comissão</span>
                         </div>
-                        <div class="text-right font-mono">
+                        <div class="text-right font-mono shrink-0 ml-2">
                             <span id="leg-outros-val" class="font-bold text-white block">R$ 0,00</span>
                             <span id="leg-outros-pct" class="text-xs text-slate-400">0%</span>
                         </div>
@@ -489,18 +494,18 @@
             </div>
 
             <!-- Ações Rápidas da Cabine -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3">
                 <button onclick="mudarAba('frete')" class="btn-accent font-extrabold py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2 text-xs sm:text-sm shadow-lg transition active:scale-95">
-                    <i data-lucide="calculator" class="w-4 h-4 stroke-[2.5]"></i> Calcular Frete
+                    <i data-lucide="calculator" class="w-4 h-4 stroke-[2.5] shrink-0"></i> <span>Calcular Frete</span>
                 </button>
                 <button onclick="mudarAba('despesas')" class="bg-cabine-800 hover:bg-cabine-700 text-white border border-cabine-700 font-bold py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2 text-xs sm:text-sm transition active:scale-95">
-                    <i data-lucide="plus-circle" class="w-4 h-4 text-ambar-400"></i> Lançar Gasto
+                    <i data-lucide="plus-circle" class="w-4 h-4 text-ambar-400 shrink-0"></i> <span>Lançar Gasto</span>
                 </button>
                 <button onclick="abrirGoogleMapsNavegacao()" class="bg-[#1a73e8] hover:bg-[#1557b0] text-white font-extrabold py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2 text-xs sm:text-sm shadow-lg transition active:scale-95">
-                    <i data-lucide="map-pin" class="w-4 h-4"></i> Google Maps
+                    <i data-lucide="map-pin" class="w-4 h-4 shrink-0"></i> <span>Google Maps</span>
                 </button>
                 <button onclick="abrirWazeNavegacao()" class="bg-[#33ccff] hover:bg-[#19b5e8] text-slate-950 font-extrabold py-3.5 px-3 rounded-2xl flex items-center justify-center gap-2 text-xs sm:text-sm shadow-lg transition active:scale-95">
-                    <i data-lucide="navigation-2" class="w-4 h-4"></i> Abrir Waze
+                    <i data-lucide="navigation-2" class="w-4 h-4 shrink-0"></i> <span>Abrir Waze</span>
                 </button>
             </div>
         </section>
@@ -509,15 +514,15 @@
         <section id="tab-mapa" class="tab-content hidden space-y-5">
             
             <!-- Painel de Localização GPS Atual -->
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-4 shadow-lg">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-4 shadow-lg">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cabine-800 pb-3">
                     <div>
-                        <h2 class="font-bold text-lg text-white flex items-center gap-2">
+                        <h2 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
                             <i data-lucide="crosshair" class="w-5 h-5 text-ambar-400"></i> Localização GPS & Navegação
                         </h2>
-                        <p class="text-xs text-slate-400">Calcule rotas reais por Endereço, CEP ou Estado/Município</p>
+                        <p class="text-xs text-slate-400">Cálculo automático de distância ao selecionar Origem e Destino</p>
                     </div>
-                    <button type="button" id="btn-gps-atual" onclick="obterLocalizacaoGPS(true)" class="btn-accent px-4 py-2.5 rounded-xl font-extrabold text-xs flex items-center gap-2 shadow-md transition active:scale-95">
+                    <button type="button" id="btn-gps-atual" onclick="obterLocalizacaoGPS(true)" class="btn-accent px-3.5 sm:px-4 py-2.5 rounded-xl font-extrabold text-xs flex items-center gap-2 shadow-md transition active:scale-95">
                         <i data-lucide="locate-fixed" class="w-4 h-4"></i> Minha Localização Atual (GPS)
                     </button>
                 </div>
@@ -531,7 +536,7 @@
                         <p id="mapa-endereco-atual" class="text-sm font-bold text-white truncate mt-0.5">Toque em "Minha Localização Atual" ou defina abaixo</p>
                         <p id="mapa-coords-atual" class="font-mono text-[11px] text-slate-400 mt-0.5">Lat: --- | Lon: ---</p>
                     </div>
-                    <div class="flex items-center gap-2 shrink-0">
+                    <div class="flex flex-wrap items-center gap-2 shrink-0">
                         <button type="button" onclick="usarGPSComoOrigem()" class="px-3 py-2 rounded-xl bg-cabine-800 hover:bg-cabine-700 text-ambar-400 border border-cabine-700 text-xs font-bold transition active:scale-95">
                             Usar como Origem
                         </button>
@@ -541,15 +546,15 @@
                     </div>
                 </div>
 
-                <!-- Busca Rápida de Posição Exata (Contorna bloqueio de Iframe/Preview) -->
+                <!-- Busca Rápida de Posição Exata -->
                 <div class="bg-cabine-950/80 border border-cabine-800 rounded-2xl p-3 space-y-2">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-1">
                         <span class="text-[11px] font-bold uppercase text-ambar-400 flex items-center gap-1.5">
                             <i data-lucide="map-pin" class="w-3.5 h-3.5"></i> Definir Posição Exata (Cidade, Rua ou Rodovia)
                         </span>
                         <span class="text-[10px] text-slate-400">Ou toque no mapa abaixo</span>
                     </div>
-                    <div class="flex gap-2">
+                    <div class="flex flex-col sm:flex-row gap-2">
                         <input type="text" id="mapa-busca-local-exato" placeholder="Ex: Boa Esperança, Seropédica - RJ ou BR-116" class="flex-1 bg-cabine-900 border border-cabine-700 focus:border-ambar-500 rounded-xl px-3.5 py-2.5 text-white text-xs sm:text-sm font-medium outline-none transition">
                         <button type="button" id="btn-buscar-local-exato" onclick="buscarEPosicionarLocalExato()" class="px-4 py-2.5 rounded-xl bg-cabine-800 hover:bg-cabine-700 text-ambar-400 border border-cabine-700 font-bold text-xs shrink-0 transition active:scale-95">
                             Fixar no Mapa
@@ -558,7 +563,7 @@
                 </div>
 
                 <!-- Campos de Origem e Destino Sincronizados -->
-                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-4">
                     <!-- Bloco Origem -->
                     <div class="bg-cabine-950/80 border border-cabine-800 rounded-2xl p-3.5 space-y-2.5">
                         <div class="flex items-center justify-between">
@@ -571,7 +576,7 @@
                         </div>
 
                         <!-- Seletor de Modo: Texto/Autocomplete, CEP ou Estado/Município -->
-                        <div class="grid grid-cols-3 gap-1 bg-cabine-900 p-1 rounded-xl border border-cabine-800 text-[11px] font-bold">
+                        <div class="grid grid-cols-3 gap-1 bg-cabine-900 p-1 rounded-xl border border-cabine-800 text-[10px] sm:text-[11px] font-bold">
                             <button type="button" id="btn-orig-tipo-texto" onclick="alternarTipoLocalizacao('origem', 'texto')" class="py-1.5 rounded-lg btn-accent transition">Endereço / Busca</button>
                             <button type="button" id="btn-orig-tipo-cep" onclick="alternarTipoLocalizacao('origem', 'cep')" class="py-1.5 rounded-lg text-slate-400 hover:text-white transition">Por CEP</button>
                             <button type="button" id="btn-orig-tipo-uf" onclick="alternarTipoLocalizacao('origem', 'uf')" class="py-1.5 rounded-lg text-slate-400 hover:text-white transition">Estado / Cidade</button>
@@ -612,11 +617,13 @@
                             <span class="text-xs font-extrabold uppercase text-rose-400 flex items-center gap-1.5">
                                 <i data-lucide="flag" class="w-3.5 h-3.5"></i> Destino da Carga
                             </span>
-                            <span class="text-[10px] text-slate-500">Sincronizado c/ Frete</span>
+                            <button type="button" onclick="inverterOrigemDestino()" class="text-[11px] font-bold text-sky-400 hover:underline flex items-center gap-1">
+                                <i data-lucide="arrow-left-right" class="w-3 h-3"></i> Inverter Rota
+                            </button>
                         </div>
 
                         <!-- Seletor de Modo: Texto/Autocomplete, CEP ou Estado/Município -->
-                        <div class="grid grid-cols-3 gap-1 bg-cabine-900 p-1 rounded-xl border border-cabine-800 text-[11px] font-bold">
+                        <div class="grid grid-cols-3 gap-1 bg-cabine-900 p-1 rounded-xl border border-cabine-800 text-[10px] sm:text-[11px] font-bold">
                             <button type="button" id="btn-dest-tipo-texto" onclick="alternarTipoLocalizacao('destino', 'texto')" class="py-1.5 rounded-lg btn-accent transition">Endereço / Busca</button>
                             <button type="button" id="btn-dest-tipo-cep" onclick="alternarTipoLocalizacao('destino', 'cep')" class="py-1.5 rounded-lg text-slate-400 hover:text-white transition">Por CEP</button>
                             <button type="button" id="btn-dest-tipo-uf" onclick="alternarTipoLocalizacao('destino', 'uf')" class="py-1.5 rounded-lg text-slate-400 hover:text-white transition">Estado / Cidade</button>
@@ -659,51 +666,51 @@
                         <span>Evitar pedágios no Waze / Maps</span>
                     </label>
 
-                    <button type="button" id="btn-calcular-rota-mapa" onclick="calcularRotaCompleta()" class="btn-accent px-6 py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
-                        <i data-lucide="route" class="w-5 h-5 stroke-[2.5]"></i> Calcular Rota & Distância
+                    <button type="button" id="btn-calcular-rota-mapa" onclick="calcularRotaCompleta(true)" class="btn-accent px-6 py-3.5 rounded-2xl font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg transition active:scale-95">
+                        <i data-lucide="route" class="w-5 h-5 stroke-[2.5]"></i> Recalcular Rota & Distância
                     </button>
                 </div>
 
                 <!-- Resultado da Rota Calculada -->
-                <div class="grid grid-cols-3 gap-2.5 bg-cabine-950 p-3.5 rounded-2xl border border-cabine-800 text-center">
+                <div class="grid grid-cols-3 gap-2 sm:gap-3 bg-cabine-950 p-3 sm:p-3.5 rounded-2xl border border-cabine-800 text-center">
                     <div>
-                        <span class="text-[11px] text-slate-400 block">Distância Real</span>
-                        <span id="mapa-res-distancia" class="font-mono text-base sm:text-lg font-extrabold text-ambar-400">0 km</span>
+                        <span class="text-[10px] sm:text-[11px] text-slate-400 block">Distância Real</span>
+                        <span id="mapa-res-distancia" class="font-mono text-sm sm:text-lg font-extrabold text-ambar-400">0 km</span>
                     </div>
                     <div>
-                        <span class="text-[11px] text-slate-400 block">Tempo Est. Caminhão</span>
-                        <span id="mapa-res-tempo" class="font-mono text-base sm:text-lg font-extrabold text-sky-400">--h --m</span>
+                        <span class="text-[10px] sm:text-[11px] text-slate-400 block">Tempo Est. Caminhão</span>
+                        <span id="mapa-res-tempo" class="font-mono text-sm sm:text-lg font-extrabold text-sky-400">--h --m</span>
                     </div>
                     <div>
-                        <span class="text-[11px] text-slate-400 block">Diesel Est. Rota</span>
-                        <span id="mapa-res-diesel" class="font-mono text-base sm:text-lg font-extrabold text-emerald-400">R$ 0,00</span>
+                        <span class="text-[10px] sm:text-[11px] text-slate-400 block">Diesel Est. Rota</span>
+                        <span id="mapa-res-diesel" class="font-mono text-sm sm:text-lg font-extrabold text-emerald-400">R$ 0,00</span>
                     </div>
                 </div>
 
                 <!-- Botões Principais de Navegação Externa: Google Maps & Waze -->
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <button type="button" onclick="abrirGoogleMapsNavegacao()" class="py-4 px-4 rounded-2xl bg-[#1a73e8] hover:bg-[#1557b0] text-white font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
-                        <i data-lucide="map" class="w-5 h-5"></i> Navegar com Google Maps
+                        <i data-lucide="map" class="w-5 h-5 shrink-0"></i> <span>Iniciar Rota no Google Maps</span>
                     </button>
                     <button type="button" onclick="abrirWazeNavegacao()" class="py-4 px-4 rounded-2xl bg-[#33ccff] hover:bg-[#19b5e8] text-slate-950 font-extrabold text-sm sm:text-base flex items-center justify-center gap-2.5 shadow-lg transition active:scale-95">
-                        <i data-lucide="navigation" class="w-5 h-5"></i> Navegar com Waze
+                        <i data-lucide="navigation" class="w-5 h-5 shrink-0"></i> <span>Iniciar Rota no Waze</span>
                     </button>
                 </div>
             </div>
 
             <!-- Mapa Interativo Embutido -->
             <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-3 shadow-lg space-y-2">
-                <div class="flex items-center justify-between px-2 pt-1">
+                <div class="flex flex-wrap items-center justify-between gap-1 px-2 pt-1">
                     <span class="text-xs font-bold text-slate-300 flex items-center gap-1.5">
                         <i data-lucide="globe" class="w-4 h-4 text-ambar-400"></i> Visualização da Rota no Mapa
                     </span>
                     <span class="text-[11px] text-slate-400">Toque no mapa para marcar sua posição</span>
                 </div>
-                <div id="mapa-rotas-container" class="w-full h-72 sm:h-96 rounded-2xl overflow-hidden border border-cabine-700 bg-cabine-950"></div>
+                <div id="mapa-rotas-container" class="w-full h-64 sm:h-80 lg:h-96 rounded-2xl overflow-hidden border border-cabine-700 bg-cabine-950"></div>
             </div>
 
             <!-- Pontos de Apoio na Estrada -->
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-3">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-3">
                 <div class="flex items-center justify-between">
                     <div>
                         <h3 class="font-bold text-base text-white flex items-center gap-2">
@@ -737,14 +744,25 @@
 
         <!-- ==================== ABA 3: CALCULADORA DE FRETE & ROTAS ==================== -->
         <section id="tab-frete" class="tab-content hidden space-y-5">
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-5">
+            <!-- Banner de Edição de Viagem Salva (Aparece somente ao editar) -->
+            <div id="banner-edicao-viagem" class="hidden bg-amber-500/15 border-2 border-amber-500 rounded-2xl p-3.5 flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-2.5 text-xs sm:text-sm font-bold text-amber-300">
+                    <i data-lucide="edit-3" class="w-5 h-5 text-ambar-400 shrink-0"></i>
+                    <span>Editando viagem salva: <strong id="lbl-edicao-rota" class="text-white">---</strong></span>
+                </div>
+                <button type="button" onclick="cancelarEdicaoViagem()" class="px-3 py-1.5 rounded-xl bg-cabine-900 hover:bg-cabine-800 text-slate-300 text-xs font-bold border border-cabine-700">
+                    Cancelar Edição
+                </button>
+            </div>
+
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-5">
                 <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cabine-800 pb-3">
-                    <h2 class="font-bold text-lg text-white flex items-center gap-2">
+                    <h2 class="font-bold text-base sm:text-lg text-white flex items-center gap-2">
                         <i data-lucide="map-pin" class="w-5 h-5 text-ambar-400"></i> Dados da Rota e Carga
                     </h2>
                     <div class="flex items-center gap-3">
                         <button type="button" onclick="mudarAba('mapa')" class="text-xs font-bold text-sky-400 hover:underline flex items-center gap-1">
-                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Calcular KM no Mapa
+                            <i data-lucide="navigation" class="w-3.5 h-3.5"></i> Abrir no Mapa
                         </button>
                         <button onclick="limparCalculadora()" class="text-xs text-slate-400 hover:text-ambar-400 underline">Nova Simulação</button>
                     </div>
@@ -763,14 +781,17 @@
                 </div>
 
                 <!-- Distância e Eixos -->
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-4">
                     <div>
-                        <label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Distância Total (KM)</label>
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label class="block text-xs font-semibold text-slate-400 uppercase">Distância Total (KM)</label>
+                            <span id="status-calc-km" class="text-[10px] font-bold text-ambar-400"></span>
+                        </div>
                         <input type="number" id="inp-distancia" placeholder="1450" inputmode="decimal" class="w-full bg-cabine-950 border border-cabine-700 focus:border-ambar-500 rounded-xl px-4 py-3.5 text-white font-mono text-lg font-bold outline-none transition">
                     </div>
                     <div>
                         <label class="block text-xs font-semibold text-slate-400 uppercase mb-1.5">Nº de Eixos</label>
-                        <select id="inp-eixos" class="w-full bg-cabine-950 border border-cabine-700 focus:border-ambar-500 rounded-xl px-4 py-3.5 text-white font-mono text-lg font-bold outline-none transition">
+                        <select id="inp-eixos" class="w-full bg-cabine-950 border border-cabine-700 focus:border-ambar-500 rounded-xl px-4 py-3.5 text-white font-mono text-base sm:text-lg font-bold outline-none transition">
                             <option value="2">2 Eixos (Toco)</option>
                             <option value="3">3 Eixos (Truck)</option>
                             <option value="4">4 Eixos (Bitruck)</option>
@@ -812,7 +833,7 @@
 
                 <!-- Seletor de Tipo de Cálculo de Frete -->
                 <div class="bg-cabine-950 p-4 rounded-2xl border border-cabine-800 space-y-4">
-                    <div class="flex items-center justify-between">
+                    <div class="flex flex-wrap items-center justify-between gap-2">
                         <span class="text-xs font-bold uppercase text-ambar-400">Receita do Frete</span>
                         <div class="flex bg-cabine-900 rounded-lg p-1 border border-cabine-800">
                             <button type="button" id="btn-modo-fechado" onclick="setModoFrete('fechado')" class="px-3 py-1 rounded-md text-xs font-bold btn-accent transition">Valor Fechado</button>
@@ -867,13 +888,13 @@
                     </button>
                 </div>
 
-                <!-- Botão Salvar Viagem no Histórico -->
-                <button type="button" onclick="salvarViagemHistorico()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-cabine-950 font-extrabold py-4 rounded-2xl flex items-center justify-center gap-2 text-base shadow-lg shadow-emerald-500/20 transition active:scale-95">
+                <!-- Botão Salvar / Atualizar Viagem no Histórico -->
+                <button type="button" id="btn-salvar-viagem-hist" onclick="salvarViagemHistorico()" class="w-full bg-emerald-500 hover:bg-emerald-400 text-cabine-950 font-extrabold py-4 rounded-2xl flex items-center justify-center gap-2 text-sm sm:text-base shadow-lg shadow-emerald-500/20 transition active:scale-95">
                     <i data-lucide="save" class="w-5 h-5 stroke-[2.5]"></i> Salvar Viagem no Histórico
                 </button>
 
                 <!-- Atalhos de Navegação Turn-by-Turn direto da Calculadora -->
-                <div class="grid grid-cols-2 gap-3 pt-1">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
                     <button type="button" onclick="abrirGoogleMapsNavegacao()" class="py-3 px-3 rounded-2xl bg-[#1a73e8] hover:bg-[#1557b0] text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition active:scale-95">
                         <i data-lucide="map" class="w-4 h-4"></i> Rota no Google Maps
                     </button>
@@ -886,12 +907,12 @@
 
         <!-- ==================== ABA 4: CONTROLE DE DESPESAS (DIÁRIO DE BORDO) ==================== -->
         <section id="tab-despesas" class="tab-content hidden space-y-5">
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-4">
-                <div class="flex items-center justify-between">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <h2 class="font-bold text-lg text-white flex items-center gap-2">
                         <i data-lucide="receipt" class="w-5 h-5 text-ambar-400"></i> Lançar Despesa de Bordo
                     </h2>
-                    <span id="total-despesas-bordo-badge" class="font-mono text-sm font-bold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-xl border border-rose-500/20">
+                    <span id="total-despesas-bordo-badge" class="font-mono text-xs sm:text-sm font-bold text-rose-400 bg-rose-500/10 px-3 py-1 rounded-xl border border-rose-500/20">
                         Total: R$ 0,00
                     </span>
                 </div>
@@ -915,7 +936,7 @@
                     </div>
                 </div>
 
-                <div id="box-desp-litros" class="grid grid-cols-2 gap-3 bg-cabine-950/60 p-3 rounded-xl border border-cabine-800">
+                <div id="box-desp-litros" class="grid grid-cols-1 sm:grid-cols-2 gap-3 bg-cabine-950/60 p-3 rounded-xl border border-cabine-800">
                     <div>
                         <label class="block text-xs text-slate-400 mb-1">Litros Abastecidos (L)</label>
                         <input type="number" step="0.1" id="desp-litros" placeholder="Ex: 150" inputmode="decimal" class="w-full bg-cabine-900 border border-cabine-700 rounded-lg px-3 py-2 text-white font-mono font-bold outline-none">
@@ -931,7 +952,7 @@
                 </button>
             </div>
 
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5">
                 <div class="flex items-center justify-between mb-4">
                     <h3 class="font-bold text-base text-slate-200">Gastos Lançados nesta Viagem</h3>
                     <button onclick="limparDespesas()" class="text-xs text-rose-400 hover:underline">Limpar Lista</button>
@@ -942,8 +963,8 @@
 
         <!-- ==================== ABA 5: LEI DO MOTORISTA (JORNADA) ==================== -->
         <section id="tab-jornada" class="tab-content hidden space-y-5">
-            <div id="card-jornada-principal" class="bg-cabine-900 border-2 border-cabine-800 rounded-3xl p-6 text-center space-y-5 transition-all">
-                <div class="flex items-center justify-between">
+            <div id="card-jornada-principal" class="bg-cabine-900 border-2 border-cabine-800 rounded-3xl p-4 sm:p-6 text-center space-y-5 transition-all">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <span class="text-xs font-bold uppercase tracking-wider text-slate-400 flex items-center gap-1.5">
                         <i data-lucide="scale" class="w-4 h-4 text-ambar-400"></i> Lei 13.103 (Motorista)
                     </span>
@@ -954,7 +975,7 @@
 
                 <div class="py-3">
                     <p class="text-xs text-slate-400 uppercase font-semibold mb-1">Direção Contínua Atual (Limite: 05h30)</p>
-                    <div id="display-direcao-continua" class="font-mono text-5xl sm:text-6xl font-extrabold text-white tracking-wider">
+                    <div id="display-direcao-continua" class="font-mono text-4xl sm:text-6xl font-extrabold text-white tracking-wider">
                         00:00:00
                     </div>
                     <div class="w-full max-w-md mx-auto h-3 bg-cabine-950 rounded-full overflow-hidden mt-4 p-0.5 border border-cabine-800">
@@ -966,13 +987,13 @@
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 pt-2">
-                    <button onclick="setEstadoJornada('dirigindo')" class="py-4 px-4 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg transition active:scale-95">
+                    <button onclick="setEstadoJornada('dirigindo')" class="py-4 px-4 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 bg-emerald-500 hover:bg-emerald-400 text-slate-950 shadow-lg transition active:scale-95">
                         <i data-lucide="play" class="w-5 h-5 fill-current"></i> Iniciar Direção
                     </button>
-                    <button onclick="setEstadoJornada('pausa')" class="py-4 px-4 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 btn-accent shadow-lg transition active:scale-95">
+                    <button onclick="setEstadoJornada('pausa')" class="py-4 px-4 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 btn-accent shadow-lg transition active:scale-95">
                         <i data-lucide="coffee" class="w-5 h-5"></i> Pausa / Refeição
                     </button>
-                    <button onclick="setEstadoJornada('interjornada')" class="py-4 px-4 rounded-2xl font-extrabold text-base flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg transition active:scale-95">
+                    <button onclick="setEstadoJornada('interjornada')" class="py-4 px-4 rounded-2xl font-extrabold text-sm sm:text-base flex items-center justify-center gap-2 bg-sky-500 hover:bg-sky-400 text-slate-950 shadow-lg transition active:scale-95">
                         <i data-lucide="moon" class="w-5 h-5"></i> Descanso (11h)
                     </button>
                 </div>
@@ -1007,7 +1028,7 @@
 
         <!-- ==================== ABA 6: CHECKLIST & MANUTENÇÃO ==================== -->
         <section id="tab-checklist" class="tab-content hidden space-y-5">
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-4">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between">
                     <h2 class="font-bold text-lg text-white flex items-center gap-2">
                         <i data-lucide="wrench" class="w-5 h-5 text-ambar-400"></i> Controle de Troca de Óleo
@@ -1015,7 +1036,7 @@
                     <span id="status-oleo-badge" class="px-2.5 py-1 rounded-lg text-xs font-bold bg-emerald-500/15 text-emerald-400">Em dia</span>
                 </div>
 
-                <div class="grid grid-cols-2 gap-4">
+                <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-4">
                     <div>
                         <label class="block text-xs font-semibold text-slate-400 uppercase mb-1">Hodômetro Atual (KM)</label>
                         <input type="number" id="oleo-km-atual" placeholder="452000" inputmode="numeric" class="w-full bg-cabine-950 border border-cabine-700 focus:border-ambar-500 rounded-xl px-4 py-3 text-white font-mono text-base font-bold outline-none">
@@ -1037,8 +1058,8 @@
                 </div>
             </div>
 
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-4">
-                <div class="flex items-center justify-between">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2">
                     <div>
                         <h2 class="font-bold text-lg text-white flex items-center gap-2">
                             <i data-lucide="clipboard-check" class="w-5 h-5 text-ambar-400"></i> Vistoria Pré-Viagem
@@ -1052,14 +1073,14 @@
             </div>
         </section>
 
-        <!-- ==================== ABA 7: HISTÓRICO & EXPORTAÇÃO ==================== -->
+        <!-- ==================== ABA 7: HISTÓRICO & VIAGENS PLANEJADAS ==================== -->
         <section id="tab-historico" class="tab-content hidden space-y-5">
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 flex flex-wrap items-center justify-between gap-3">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3">
                 <div>
                     <h2 class="font-bold text-lg text-white flex items-center gap-2">
-                        <i data-lucide="history" class="w-5 h-5 text-ambar-400"></i> Viagens Salvas
+                        <i data-lucide="history" class="w-5 h-5 text-ambar-400"></i> Viagens Salvas & Planejadas
                     </h2>
-                    <p class="text-xs text-slate-400">Histórico armazenado no seu aparelho</p>
+                    <p class="text-xs text-slate-400">Edite ou ative qualquer viagem salva como seu trajeto atual</p>
                 </div>
                 <button onclick="exportarCSV()" class="bg-cabine-800 hover:bg-cabine-700 text-white border border-cabine-700 px-4 py-2.5 rounded-xl text-xs font-bold flex items-center gap-2 transition active:scale-95">
                     <i data-lucide="download" class="w-4 h-4 text-ambar-400"></i> Exportar CSV
@@ -1073,7 +1094,7 @@
         <section id="tab-config" class="tab-content hidden space-y-5">
             
             <!-- 1. Dados da Empresa & Consulta RFB -->
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-4">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between border-b border-cabine-800 pb-3">
                     <div>
                         <h2 class="font-bold text-lg text-white flex items-center gap-2">
@@ -1125,7 +1146,7 @@
             </div>
 
             <!-- 2. Foto do Caminhão -->
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-4">
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-4">
                 <div class="flex items-center justify-between border-b border-cabine-800 pb-3">
                     <div>
                         <h2 class="font-bold text-lg text-white flex items-center gap-2">
@@ -1156,8 +1177,68 @@
                 </div>
             </div>
 
-            <!-- 3. Personalização de Tema e Cores -->
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-4">
+            <!-- 3. Backup & Restauração (Completo e Incremental) -->
+            <div class="bg-cabine-900 border border-sky-500/40 rounded-3xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cabine-800 pb-3">
+                    <div>
+                        <h2 class="font-bold text-lg text-white flex items-center gap-2">
+                            <i data-lucide="database-backup" class="w-5 h-5 text-sky-400"></i> Backup & Restauração de Dados
+                        </h2>
+                        <p class="text-xs text-slate-400">Exporte cópias de segurança completas ou incrementais e restaure quando precisar</p>
+                    </div>
+                    <span id="lbl-ultimo-backup" class="text-[11px] font-mono bg-cabine-950 border border-cabine-800 px-2.5 py-1 rounded-lg text-slate-400">
+                        Último backup: Nunca
+                    </span>
+                </div>
+
+                <!-- Gerar Backups -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <button type="button" onclick="gerarBackup('completo')" class="p-4 rounded-2xl bg-sky-500/15 hover:bg-sky-500/25 border border-sky-500/40 text-left space-y-1 transition active:scale-95">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-sm text-sky-400 flex items-center gap-2">
+                                <i data-lucide="archive" class="w-4 h-4"></i> Backup Completo
+                            </span>
+                            <span class="text-[10px] font-mono bg-sky-500/20 text-sky-300 px-2 py-0.5 rounded">JSON FULL</span>
+                        </div>
+                        <p class="text-xs text-slate-300">Salva 100% dos dados: empresa, foto, viagem atual, despesas, histórico, checklist e configurações.</p>
+                    </button>
+
+                    <button type="button" onclick="gerarBackup('incremental')" class="p-4 rounded-2xl bg-emerald-500/15 hover:bg-emerald-500/25 border border-emerald-500/40 text-left space-y-1 transition active:scale-95">
+                        <div class="flex items-center justify-between">
+                            <span class="font-extrabold text-sm text-emerald-400 flex items-center gap-2">
+                                <i data-lucide="file-plus-2" class="w-4 h-4"></i> Backup Incremental
+                            </span>
+                            <span class="text-[10px] font-mono bg-emerald-500/20 text-emerald-300 px-2 py-0.5 rounded">DELTA</span>
+                        </div>
+                        <p class="text-xs text-slate-300">Salva apenas as viagens, despesas e alterações registradas após o último backup realizado.</p>
+                    </button>
+                </div>
+
+                <!-- Restaurar Backups -->
+                <div class="bg-cabine-950/90 border border-cabine-800 rounded-2xl p-4 space-y-3">
+                    <span class="text-xs font-bold uppercase text-ambar-400 flex items-center gap-1.5">
+                        <i data-lucide="upload-cloud" class="w-4 h-4"></i> Restaurar Arquivo de Backup (.json)
+                    </span>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                        <label class="py-3 px-4 rounded-xl bg-cabine-900 hover:bg-cabine-800 border border-cabine-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition active:scale-95">
+                            <i data-lucide="refresh-ccw" class="w-4 h-4 text-sky-400"></i> Restaurar Backup Completo
+                            <input type="file" accept=".json,application/json" onchange="restaurarBackupArquivo(event, 'completo')" class="hidden">
+                        </label>
+
+                        <label class="py-3 px-4 rounded-xl bg-cabine-900 hover:bg-cabine-800 border border-cabine-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 cursor-pointer transition active:scale-95">
+                            <i data-lucide="git-merge" class="w-4 h-4 text-emerald-400"></i> Restaurar Backup Incremental
+                            <input type="file" accept=".json,application/json" onchange="restaurarBackupArquivo(event, 'incremental')" class="hidden">
+                        </label>
+                    </div>
+                    <p class="text-[11px] text-slate-400">
+                        • <strong>Completo:</strong> Substitui os dados atuais pelo conteúdo integral do arquivo.<br>
+                        • <strong>Incremental:</strong> Mescla novas viagens e despesas ao histórico existente sem apagar registros atuais.
+                    </p>
+                </div>
+            </div>
+
+            <!-- 4. Personalização de Tema e Cores -->
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-4">
                 <div class="border-b border-cabine-800 pb-3">
                     <h2 class="font-bold text-lg text-white flex items-center gap-2">
                         <i data-lucide="palette" class="w-5 h-5 text-ambar-400"></i> Tema e Aparência da Cabine
@@ -1165,7 +1246,7 @@
                     <p class="text-xs text-slate-400">Adapte o contraste para dia de sol ou viagem noturna</p>
                 </div>
 
-                <div class="grid grid-cols-2 gap-3">
+                <div class="grid grid-cols-1 xs:grid-cols-2 sm:grid-cols-2 gap-3">
                     <button type="button" id="btn-tema-dark" onclick="alterarModoTema('dark')" class="p-4 rounded-2xl border-2 border-ambar-500 bg-cabine-950 text-white font-bold text-sm flex items-center justify-center gap-2 transition">
                         <i data-lucide="moon" class="w-5 h-5 text-ambar-400"></i> Escuro Noturno
                     </button>
@@ -1196,8 +1277,8 @@
                 </div>
             </div>
 
-            <!-- 4. Segurança: Usuário e Senha -->
-            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-4">
+            <!-- 5. Segurança: Usuário e Senha -->
+            <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-4">
                 <div class="border-b border-cabine-800 pb-3">
                     <h2 class="font-bold text-lg text-white flex items-center gap-2">
                         <i data-lucide="user-cog" class="w-5 h-5 text-ambar-400"></i> Acesso: Usuário e Senha
@@ -1221,9 +1302,9 @@
                 </button>
             </div>
 
-            <!-- 5. Licenciamento (Th.One Cripto Diamond) -->
-            <div class="bg-cabine-900 border border-ambar-500/40 rounded-3xl p-5 space-y-4">
-                <div class="flex items-center justify-between border-b border-cabine-800 pb-3">
+            <!-- 6. Licenciamento (Th.One Cripto Diamond) -->
+            <div class="bg-cabine-900 border border-ambar-500/40 rounded-3xl p-4 sm:p-5 space-y-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 border-b border-cabine-800 pb-3">
                     <div>
                         <h2 class="font-bold text-lg text-white flex items-center gap-2">
                             <i data-lucide="shield-check" class="w-5 h-5 text-ambar-400"></i> Licenciamento do Software
@@ -1236,9 +1317,9 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div class="bg-cabine-950 p-3.5 rounded-2xl border border-cabine-800">
                         <span class="text-[11px] text-slate-400 uppercase block">Código do Dispositivo</span>
-                        <div class="flex items-center justify-between mt-1">
-                            <span id="cfg-device-code" class="font-mono text-sm font-extrabold text-sky-400">XXXX-XXXX-XXXX</span>
-                            <button type="button" onclick="copiarCodigoDispositivo()" class="text-xs text-ambar-400 hover:underline font-bold">Copiar</button>
+                        <div class="flex items-center justify-between gap-2 mt-1">
+                            <span id="cfg-device-code" class="font-mono text-sm font-extrabold text-sky-400 truncate">XXXX-XXXX-XXXX</span>
+                            <button type="button" onclick="copiarCodigoDispositivo()" class="text-xs text-ambar-400 hover:underline font-bold shrink-0">Copiar</button>
                         </div>
                     </div>
                     <div class="bg-cabine-950 p-3.5 rounded-2xl border border-cabine-800">
@@ -1264,7 +1345,7 @@
         <section id="tab-sobre" class="tab-content hidden space-y-5">
             
             <!-- Cartão Oficial do Desenvolvedor -->
-            <div class="bg-gradient-to-br from-cabine-800 to-cabine-900 border border-ambar-500/40 rounded-3xl p-6 shadow-xl space-y-4">
+            <div class="bg-gradient-to-br from-cabine-800 to-cabine-900 border border-ambar-500/40 rounded-3xl p-5 sm:p-6 shadow-xl space-y-4">
                 <div class="flex flex-col sm:flex-row items-center sm:items-start gap-4 text-center sm:text-left">
                     <div class="w-16 h-16 rounded-2xl btn-accent flex items-center justify-center shadow-lg shrink-0">
                         <i data-lucide="cpu" class="w-9 h-9 stroke-[2.5]"></i>
@@ -1290,7 +1371,7 @@
                 </div>
 
                 <div class="bg-cabine-950/60 p-3 rounded-xl border border-cabine-800 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400">
-                    <span>Versão do Sistema: <strong class="text-white font-mono">v2.5 PRO</strong></span>
+                    <span>Versão do Sistema: <strong class="text-white font-mono">v2.6 PRO</strong></span>
                     <span>Armazenamento: <strong class="text-emerald-400">100% Offline (LocalStorage)</strong></span>
                     <span>© Cia Th.One Sistemas Inteligentes</span>
                 </div>
@@ -1334,12 +1415,12 @@
                     <div class="bg-cabine-950/80 p-4 rounded-2xl border border-cabine-800 space-y-1.5">
                         <h4 class="font-bold text-white flex items-center gap-2">
                             <span class="w-6 h-6 rounded-lg btn-accent text-xs font-extrabold flex items-center justify-center shrink-0">3</span>
-                            Mapa, Localização GPS e Cálculo de Rotas
+                            Mapa, Localização GPS e Cálculo Automático de Distância
                         </h4>
                         <p class="text-xs text-slate-400">
                             • <strong>Posição Atual:</strong> Clique em <em>Minha Localização Atual (GPS)</em>, digite sua cidade/rodovia no campo de posição exata ou toque diretamente em qualquer ponto do mapa.<br>
                             • <strong>Origem e Destino:</strong> Escolha entre <em>Endereço/Busca</em> (clicando na sugestão desejada), <em>Por CEP</em> (preenchimento automático) ou <em>Estado / Cidade</em> (lista oficial IBGE).<br>
-                            • <strong>Cálculo de Rota:</strong> Clique em <em>Calcular Rota & Distância</em> para traçar o percurso rodoviário e enviar a quilometragem exata direto para a Calculadora de Frete. Utilize os botões <strong>Google Maps</strong> ou <strong>Waze</strong> para navegação guiada por voz.
+                            • <strong>Cálculo Automático:</strong> Assim que a Origem e o Destino são definidos, o sistema traça a rota rodoviária automaticamente, atualizando a distância em KM na Calculadora de Frete e habilitando a abertura imediata no <strong>Google Maps</strong> ou <strong>Waze</strong>.
                         </p>
                     </div>
 
@@ -1382,12 +1463,11 @@
                     <div class="bg-cabine-950/80 p-4 rounded-2xl border border-cabine-800 space-y-1.5">
                         <h4 class="font-bold text-white flex items-center gap-2">
                             <span class="w-6 h-6 rounded-lg btn-accent text-xs font-extrabold flex items-center justify-center shrink-0">7</span>
-                            Vistoria, Troca de Óleo, Histórico e Configurações
+                            Viagens Salvas, Backup Completo/Incremental & Configurações
                         </h4>
                         <p class="text-xs text-slate-400">
-                            • <strong>Vistoria & Óleo:</strong> Acompanhe a quilometragem restante para troca de óleo e realize o checklist pré-viagem antes de sair do pátio.<br>
-                            • <strong>Histórico:</strong> Salve viagens concluídas, exporte planilhas em <strong>CSV</strong> e envie relatórios formatados direto no <strong>WhatsApp</strong>.<br>
-                            • <strong>Configurações:</strong> Consulte seu <strong>CNPJ automaticamente na Receita Federal</strong>, insira a foto do seu caminhão, escolha o tema (Escuro Noturno ou Claro Diurno) e personalize a cor da cabine.
+                            • <strong>Viagens Salvas:</strong> Na aba <em>Viagens Salvas</em>, você pode clicar em <strong>Usar como Trajeto</strong> para carregar a viagem planejada diretamente no GPS e Painel, ou clicar em <strong>Editar</strong> para alterar seus valores.<br>
+                            • <strong>Backup & Restauração:</strong> Em <em>Configurações</em>, exporte backups completos ou incrementais em arquivo <code>.json</code> e restaure seus dados em qualquer dispositivo.
                         </p>
                     </div>
                 </div>
@@ -1396,51 +1476,51 @@
 
     </main>
 
-    <!-- ================= NAVEGAÇÃO INFERIOR (MOBILE) ================= -->
-    <nav class="md:hidden fixed bottom-0 left-0 right-0 bg-cabine-900/95 backdrop-blur-lg border-t border-cabine-800 px-0.5 py-1.5 z-40 flex justify-around items-center">
-        <button data-tab="painel" onclick="mudarAba('painel')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-ambar-400 transition">
+    <!-- ================= NAVEGAÇÃO INFERIOR (MOBILE & TABLET) ================= -->
+    <nav class="lg:hidden fixed bottom-0 left-0 right-0 bg-cabine-900/95 backdrop-blur-lg border-t border-cabine-800 px-1 py-1.5 z-40 flex justify-around items-center overflow-x-auto no-scrollbar">
+        <button data-tab="painel" onclick="mudarAba('painel')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-ambar-400 shrink-0 transition">
             <i data-lucide="layout-dashboard" class="w-4 h-4"></i>
             <span class="text-[9px] font-bold mt-1">Painel</span>
         </button>
-        <button data-tab="mapa" onclick="mudarAba('mapa')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
+        <button data-tab="mapa" onclick="mudarAba('mapa')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-slate-400 shrink-0 transition">
             <i data-lucide="navigation" class="w-4 h-4"></i>
             <span class="text-[9px] font-bold mt-1">Mapa</span>
         </button>
-        <button data-tab="frete" onclick="mudarAba('frete')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
+        <button data-tab="frete" onclick="mudarAba('frete')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-slate-400 shrink-0 transition">
             <i data-lucide="calculator" class="w-4 h-4"></i>
             <span class="text-[9px] font-bold mt-1">Frete</span>
         </button>
-        <button data-tab="despesas" onclick="mudarAba('despesas')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
+        <button data-tab="despesas" onclick="mudarAba('despesas')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-slate-400 shrink-0 transition">
             <i data-lucide="receipt" class="w-4 h-4"></i>
             <span class="text-[9px] font-bold mt-1">Gastos</span>
         </button>
-        <button data-tab="jornada" onclick="mudarAba('jornada')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
+        <button data-tab="jornada" onclick="mudarAba('jornada')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-slate-400 shrink-0 transition">
             <i data-lucide="clock" class="w-4 h-4"></i>
             <span class="text-[9px] font-bold mt-1">Jornada</span>
         </button>
-        <button data-tab="checklist" onclick="mudarAba('checklist')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
+        <button data-tab="checklist" onclick="mudarAba('checklist')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-slate-400 shrink-0 transition">
             <i data-lucide="clipboard-check" class="w-4 h-4"></i>
             <span class="text-[9px] font-bold mt-1">Vistoria</span>
         </button>
-        <button data-tab="historico" onclick="mudarAba('historico')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
+        <button data-tab="historico" onclick="mudarAba('historico')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-slate-400 shrink-0 transition">
             <i data-lucide="history" class="w-4 h-4"></i>
-            <span class="text-[9px] font-bold mt-1">Hist.</span>
+            <span class="text-[9px] font-bold mt-1">Salvas</span>
         </button>
-        <button data-tab="config" onclick="mudarAba('config')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
+        <button data-tab="config" onclick="mudarAba('config')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-slate-400 shrink-0 transition">
             <i data-lucide="settings" class="w-4 h-4"></i>
             <span class="text-[9px] font-bold mt-1">Config</span>
         </button>
-        <button data-tab="sobre" onclick="mudarAba('sobre')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 transition">
+        <button data-tab="sobre" onclick="mudarAba('sobre')" class="mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-slate-400 shrink-0 transition">
             <i data-lucide="book-open" class="w-4 h-4"></i>
             <span class="text-[9px] font-bold mt-1">Sobre</span>
         </button>
     </nav>
 
     <!-- ================= NOTIFICAÇÃO TOAST ================= -->
-    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[110] pointer-events-none transition-all duration-300 opacity-0 translate-y-[-10px]">
-        <div id="toast-box" class="bg-cabine-800 border border-ambar-500 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-sm">
+    <div id="toast-container" class="fixed top-20 left-1/2 -translate-x-1/2 z-[110] pointer-events-none transition-all duration-300 opacity-0 translate-y-[-10px] w-[92%] max-w-md">
+        <div id="toast-box" class="bg-cabine-800 border border-ambar-500 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-xs sm:text-sm">
             <i data-lucide="check-circle-2" class="w-5 h-5 text-ambar-400 shrink-0"></i>
-            <span id="toast-msg">Ação realizada!</span>
+            <span id="toast-msg" class="leading-snug">Ação realizada!</span>
         </div>
     </div>
 
@@ -1469,9 +1549,13 @@
             laranja:  { accent: '#f97316', light: '#fb923c', dark: '#ea580c', contrast: '#070b14' }
         };
 
+        // ID de viagem em edição no histórico (null = nova viagem)
+        let idViagemEmEdicao = null;
+
         // Estado Global
         let appState = {
             abaAtual: 'painel',
+            ultimoBackupTs: null,
             auth: {
                 usuario: 'admin',
                 senha: '1234'
@@ -1517,8 +1601,8 @@
                 tempoEstimadoSeg: 0
             },
             despesas: [
-                { id: 1, categoria: 'Alimentação', valor: 48.00, litros: 0, obs: 'Almoço Churrascaria KM 180', data: 'Hoje' },
-                { id: 2, categoria: 'Pernoite/Banho', valor: 25.00, litros: 0, obs: 'Pátio Posto Trevão', data: 'Hoje' }
+                { id: 1, categoria: 'Alimentação', valor: 48.00, litros: 0, obs: 'Almoço Churrascaria KM 180', data: 'Hoje', updatedAt: Date.now() },
+                { id: 2, categoria: 'Pernoite/Banho', valor: 25.00, litros: 0, obs: 'Pátio Posto Trevão', data: 'Hoje', updatedAt: Date.now() }
             ],
             jornada: {
                 estado: 'parado',
@@ -1962,6 +2046,8 @@
                 cfgImg.classList.add('hidden');
                 cfgPh.classList.remove('hidden');
             }
+
+            atualizarLabelUltimoBackup();
         }
 
         window.processarUploadFoto = function(event) {
@@ -1996,6 +2082,159 @@
             atualizarUIEmpresaEFoto();
             salvarDadosLocalStorage();
             mostrarToast('Foto do caminhão removida.');
+        };
+
+        // ==================== BACKUP COMPLETO E INCREMENTAL ====================
+        function atualizarLabelUltimoBackup() {
+            const el = document.getElementById('lbl-ultimo-backup');
+            if (!el) return;
+            if (!appState.ultimoBackupTs) {
+                el.textContent = 'Último backup: Nunca';
+            } else {
+                const d = new Date(appState.ultimoBackupTs);
+                el.textContent = `Último backup: ${d.toLocaleDateString('pt-BR')} ${d.toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' })}`;
+            }
+        }
+
+        window.gerarBackup = function(tipo) {
+            const agora = Date.now();
+            const marcaData = new Date(agora).toISOString().slice(0, 19).replace(/[:T]/g, '-');
+
+            if (tipo === 'completo') {
+                const pacote = {
+                    sistema: 'Th.ONE ROT@116 PRO',
+                    tipoBackup: 'completo',
+                    versao: '2.6',
+                    geradoEm: agora,
+                    dados: appState
+                };
+                baixarArquivoJSON(pacote, `ThONE_ROT116_BACKUP_COMPLETO_${marcaData}.json`);
+                appState.ultimoBackupTs = agora;
+                salvarDadosLocalStorage();
+                atualizarLabelUltimoBackup();
+                mostrarToast('Backup Completo gerado e baixado com sucesso!');
+                return;
+            }
+
+            // Backup Incremental (apenas registros criados/alterados após o último backup)
+            const corteTs = appState.ultimoBackupTs || 0;
+            const viagensNovas = appState.historico.filter(h => (h.updatedAt || h.id || 0) > corteTs);
+            const despesasNovas = appState.despesas.filter(d => (d.updatedAt || d.id || 0) > corteTs);
+
+            const pacoteInc = {
+                sistema: 'Th.ONE ROT@116 PRO',
+                tipoBackup: 'incremental',
+                versao: '2.6',
+                desdeTs: corteTs,
+                geradoEm: agora,
+                dados: {
+                    empresa: appState.empresa,
+                    viagemAtual: appState.viagemAtual,
+                    gps: appState.gps,
+                    manutencao: appState.manutencao,
+                    historico: viagensNovas,
+                    despesas: despesasNovas
+                }
+            };
+
+            baixarArquivoJSON(pacoteInc, `ThONE_ROT116_BACKUP_INCREMENTAL_${marcaData}.json`);
+            appState.ultimoBackupTs = agora;
+            salvarDadosLocalStorage();
+            atualizarLabelUltimoBackup();
+            mostrarToast(`Backup Incremental baixado (${viagensNovas.length} viagens e ${despesasNovas.length} gastos novos)!`);
+        };
+
+        function baixarArquivoJSON(objeto, nomeArquivo) {
+            const blob = new Blob([JSON.stringify(objeto, null, 2)], { type: 'application/json;charset=utf-8;' });
+            const url = URL.createObjectURL(blob);
+            const link = document.createElement('a');
+            link.href = url;
+            link.setAttribute('download', nomeArquivo);
+            document.body.appendChild(link);
+            link.click();
+            document.body.removeChild(link);
+            setTimeout(() => URL.revokeObjectURL(url), 2000);
+        }
+
+        window.restaurarBackupArquivo = function(event, modoEsperado) {
+            const file = event.target.files?.[0];
+            if (!file) return;
+
+            const reader = new FileReader();
+            reader.onload = function(e) {
+                try {
+                    const conteudo = JSON.parse(e.target.result);
+                    if (!conteudo || conteudo.sistema !== 'Th.ONE ROT@116 PRO' || !conteudo.dados) {
+                        throw new Error('Arquivo inválido ou incompatível com o Th.ONE ROT@116.');
+                    }
+
+                    if (modoEsperado === 'completo') {
+                        if (conteudo.tipoBackup && conteudo.tipoBackup !== 'completo') {
+                            throw new Error('Este arquivo é Incremental. Use o botão "Restaurar Backup Incremental".');
+                        }
+                        const d = conteudo.dados;
+                        appState = {
+                            ...appState,
+                            ...d,
+                            auth: { ...appState.auth, ...(d.auth || {}) },
+                            empresa: { ...appState.empresa, ...(d.empresa || {}) },
+                            tema: { ...appState.tema, ...(d.tema || {}) },
+                            gps: { ...appState.gps, ...(d.gps || {}) },
+                            viagemAtual: { ...appState.viagemAtual, ...(d.viagemAtual || {}) },
+                            jornada: { ...appState.jornada, ...(d.jornada || {}) },
+                            manutencao: { ...appState.manutencao, ...(d.manutencao || {}) },
+                            historico: Array.isArray(d.historico) ? d.historico : [],
+                            despesas: Array.isArray(d.despesas) ? d.despesas : []
+                        };
+                        mostrarToast('Backup Completo restaurado com sucesso!');
+                    } else {
+                        // Restauração Incremental (mescla sem duplicar IDs)
+                        const d = conteudo.dados;
+                        if (d.empresa) appState.empresa = { ...appState.empresa, ...d.empresa };
+                        if (d.manutencao) appState.manutencao = { ...appState.manutencao, ...d.manutencao };
+                        if (d.viagemAtual) appState.viagemAtual = { ...appState.viagemAtual, ...d.viagemAtual };
+                        if (d.gps) appState.gps = { ...appState.gps, ...d.gps };
+
+                        let qtdViagensMescladas = 0;
+                        if (Array.isArray(d.historico)) {
+                            const mapaHist = new Map(appState.historico.map(item => [item.id, item]));
+                            d.historico.forEach(item => {
+                                mapaHist.set(item.id, item);
+                                qtdViagensMescladas++;
+                            });
+                            appState.historico = Array.from(mapaHist.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
+                        }
+
+                        let qtdDespMescladas = 0;
+                        if (Array.isArray(d.despesas)) {
+                            const mapaDesp = new Map(appState.despesas.map(item => [item.id, item]));
+                            d.despesas.forEach(item => {
+                                mapaDesp.set(item.id, item);
+                                qtdDespMescladas++;
+                            });
+                            appState.despesas = Array.from(mapaDesp.values()).sort((a, b) => (b.id || 0) - (a.id || 0));
+                        }
+
+                        mostrarToast(`Backup Incremental mesclado (${qtdViagensMescladas} viagens e ${qtdDespMescladas} gastos)!`);
+                    }
+
+                    salvarDadosLocalStorage();
+                    aplicarTemaVisual();
+                    preencherInputsConfig();
+                    preencherInputsCalculadora();
+                    preencherInputsManutencao();
+                    atualizarUIEmpresaEFoto();
+                    renderizarDespesas();
+                    renderizarChecklist();
+                    renderizarHistorico();
+                    recalcularTudo();
+                } catch (err) {
+                    mostrarToast(err.message || 'Erro ao ler arquivo de backup.', 'alerta');
+                } finally {
+                    event.target.value = '';
+                }
+            };
+            reader.readAsText(file);
         };
 
         window.alterarModoTema = function(modo) {
@@ -2055,6 +2294,7 @@
             document.getElementById('cfg-telefone').value = emp.telefone || '';
             document.getElementById('cfg-placa').value = emp.placa || '';
             document.getElementById('cfg-usuario').value = appState.auth.usuario || 'admin';
+            atualizarLabelUltimoBackup();
         }
 
         // ==================== INICIALIZAÇÃO ====================
@@ -2145,9 +2385,9 @@
             
             msg.textContent = mensagem;
             if (tipo === 'alerta') {
-                box.className = 'bg-rose-950 border border-rose-500 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-sm';
+                box.className = 'bg-rose-950 border border-rose-500 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-xs sm:text-sm';
             } else {
-                box.className = 'bg-cabine-800 border border-ambar-500 text-white px-5 py-3 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-sm';
+                box.className = 'bg-cabine-800 border border-ambar-500 text-white px-4 py-3 rounded-2xl shadow-2xl flex items-center gap-3 font-semibold text-xs sm:text-sm';
             }
 
             container.classList.remove('opacity-0', 'translate-y-[-10px]');
@@ -2193,9 +2433,9 @@
 
             document.querySelectorAll('.mob-nav-btn').forEach(btn => {
                 if (btn.dataset.tab === nomeAba) {
-                    btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-ambar-400 bg-ambar-500/10 transition';
+                    btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-ambar-400 bg-ambar-500/10 shrink-0 transition';
                 } else {
-                    btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1 rounded-xl text-slate-400 hover:text-slate-200 transition';
+                    btn.className = 'mob-nav-btn flex flex-col items-center justify-center py-1.5 px-1.5 rounded-xl text-slate-400 hover:text-slate-200 shrink-0 transition';
                 }
             });
 
@@ -2216,6 +2456,7 @@
         let markerOrigem = null;
         let markerDestino = null;
         let polylineRota = null;
+        let autoCalcRotaTimer = null;
 
         function inicializarMapaLeaflet() {
             const container = document.getElementById('mapa-rotas-container');
@@ -2319,7 +2560,8 @@
         }
 
         async function geocodificarEndereco(texto) {
-            const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(texto)}&countrycodes=br&limit=1`;
+            const query = texto.toLowerCase().includes('brasil') ? texto : `${texto}, Brasil`;
+            const url = `https://nominatim.openstreetmap.org/search?format=json&q=${encodeURIComponent(query)}&countrycodes=br&limit=1`;
             const resp = await fetch(url, { headers: { 'Accept-Language': 'pt-BR' } });
             if (!resp.ok) return null;
             const lista = await resp.json();
@@ -2428,8 +2670,27 @@
                 return;
             }
             const valorOrigem = appState.gps.enderecoAtual || `${appState.gps.latAtual.toFixed(5)}, ${appState.gps.lonAtual.toFixed(5)}`;
-            definirPontoRota('origem', valorOrigem, appState.gps.latAtual, appState.gps.lonAtual);
-            mostrarToast('Origem preenchida com sua posição atual!');
+            definirPontoRota('origem', valorOrigem, appState.gps.latAtual, appState.gps.lonAtual, true);
+        };
+
+        window.inverterOrigemDestino = function() {
+            const v = appState.viagemAtual;
+            const g = appState.gps;
+
+            const tmpNome = v.origem;
+            v.origem = v.destino;
+            v.destino = tmpNome;
+
+            const tmpLat = g.origLat;
+            const tmpLon = g.origLon;
+            g.origLat = g.destLat;
+            g.origLon = g.destLon;
+            g.destLat = tmpLat;
+            g.destLon = tmpLon;
+
+            preencherInputsCalculadora();
+            recalcularTudo();
+            agendarCalculoAutomaticoRota(true);
         };
 
         // ==================== SELEÇÃO POR CEP, ESTADO/MUNICÍPIO E SUGESTÕES ====================
@@ -2477,7 +2738,7 @@
             return d.replace(/^(\d{5})(\d)/, '$1-$2');
         }
 
-        function definirPontoRota(lado, textoFormatado, lat = null, lon = null) {
+        function definirPontoRota(lado, textoFormatado, lat = null, lon = null, dispararCalculo = true) {
             if (lado === 'origem') {
                 appState.viagemAtual.origem = textoFormatado;
                 appState.gps.origLat = lat;
@@ -2503,13 +2764,28 @@
                     mapaLeaflet.setView([lat, lon], 12);
                     if (lado === 'origem') {
                         if (markerOrigem) mapaLeaflet.removeLayer(markerOrigem);
-                        markerOrigem = L.marker([lat, lon]).addTo(mapaLeaflet).bindPopup(`<strong>Origem:</strong> ${textoFormatado}`).openPopup();
+                        markerOrigem = L.marker([lat, lon]).addTo(mapaLeaflet).bindPopup(`<strong>Origem:</strong> ${textoFormatado}`);
                     } else {
                         if (markerDestino) mapaLeaflet.removeLayer(markerDestino);
-                        markerDestino = L.marker([lat, lon]).addTo(mapaLeaflet).bindPopup(`<strong>Destino:</strong> ${textoFormatado}`).openPopup();
+                        markerDestino = L.marker([lat, lon]).addTo(mapaLeaflet).bindPopup(`<strong>Destino:</strong> ${textoFormatado}`);
                     }
                 }
             }
+
+            // (a) Cálculo automático da distância total em KM sempre que Origem e Destino estiverem preenchidos
+            if (dispararCalculo && appState.viagemAtual.origem && appState.viagemAtual.destino &&
+                appState.viagemAtual.origem !== 'Origem' && appState.viagemAtual.destino !== 'Destino') {
+                agendarCalculoAutomaticoRota(true);
+            }
+        }
+
+        function agendarCalculoAutomaticoRota(notificar = true) {
+            clearTimeout(autoCalcRotaTimer);
+            const lblKm = document.getElementById('status-calc-km');
+            if (lblKm) lblKm.textContent = 'Calculando KM...';
+            autoCalcRotaTimer = setTimeout(() => {
+                calcularRotaCompleta(notificar);
+            }, 450);
         }
 
         window.buscarPorCEP = async function(lado) {
@@ -2560,8 +2836,7 @@
                 }
 
                 const geo = await geocodificarEndereco(endereco.buscaGeo);
-                definirPontoRota(lado, endereco.textoCompleto, geo?.lat || null, geo?.lon || null);
-                mostrarToast(`${lado === 'origem' ? 'Origem' : 'Destino'} definida: ${endereco.textoCompleto}`);
+                definirPontoRota(lado, endereco.textoCompleto, geo?.lat || null, geo?.lon || null, true);
             } catch (err) {
                 mostrarToast(err.message || 'Erro ao consultar CEP.', 'alerta');
             } finally {
@@ -2605,18 +2880,21 @@
             if (!uf || !cidade) return;
 
             const textoLocal = `${cidade} - ${uf}`;
-            definirPontoRota(lado, textoLocal, null, null);
-            mostrarToast(`${lado === 'origem' ? 'Origem' : 'Destino'} definida: ${textoLocal}`);
+            definirPontoRota(lado, textoLocal, null, null, false);
 
             try {
                 const geo = await geocodificarEndereco(`${cidade}, ${uf}, Brasil`);
                 if (geo) {
-                    definirPontoRota(lado, textoLocal, geo.lat, geo.lon);
+                    definirPontoRota(lado, textoLocal, geo.lat, geo.lon, true);
+                } else {
+                    agendarCalculoAutomaticoRota(true);
                 }
-            } catch (e) { /* mantém texto mesmo se geocoding oscilar */ }
+            } catch (e) {
+                agendarCalculoAutomaticoRota(true);
+            }
         };
 
-        // Autocomplete com seleção garantida no clique/toque
+        // Autocomplete com seleção garantida no clique/toque e cálculo automático
         let debounceSugestaoTimer = null;
         let resultadosAtuaisSugestao = { origem: [], destino: [] };
 
@@ -2627,13 +2905,12 @@
             const cidade = addr.city || addr.town || addr.village || addr.municipality || '';
             const uf = addr.state || '';
             const textoLimpo = cidade && uf ? `${cidade} - ${uf}` : item.display_name.split(',').slice(0, 2).join(',').trim();
-            definirPontoRota(lado, textoLimpo, parseFloat(item.lat), parseFloat(item.lon));
             const box = document.getElementById(lado === 'origem' ? 'sugestoes-origem' : 'sugestoes-destino');
             if (box) {
                 box.innerHTML = '';
                 box.classList.add('hidden');
             }
-            mostrarToast(`${lado === 'origem' ? 'Origem' : 'Destino'} selecionada: ${textoLimpo}`);
+            definirPontoRota(lado, textoLimpo, parseFloat(item.lat), parseFloat(item.lon), true);
         };
 
         function configurarAutocompleteCampo(lado) {
@@ -2643,7 +2920,6 @@
             const box = document.getElementById(boxId);
             if (!inp || !box) return;
 
-            // Delegação direta de clique no contêiner das sugestões para evitar qualquer bloqueio de foco/seleção
             box.addEventListener('pointerdown', (e) => {
                 const itemEl = e.target.closest('[data-sug-idx]');
                 if (!itemEl) return;
@@ -2694,7 +2970,14 @@
                     } catch (e) {
                         box.classList.add('hidden');
                     }
-                }, 400);
+                }, 380);
+            });
+
+            // Dispara cálculo automático ao sair do campo se já houver origem e destino digitados
+            inp.addEventListener('change', () => {
+                if (appState.viagemAtual.origem.length >= 3 && appState.viagemAtual.destino.length >= 3) {
+                    agendarCalculoAutomaticoRota(true);
+                }
             });
 
             document.addEventListener('pointerdown', (e) => {
@@ -2709,19 +2992,22 @@
             salvarDadosLocalStorage();
         };
 
-        window.calcularRotaCompleta = async function() {
-            const origemTxt = document.getElementById('mapa-inp-origem').value.trim();
-            const destinoTxt = document.getElementById('mapa-inp-destino').value.trim();
+        window.calcularRotaCompleta = async function(notificar = true) {
+            const origemTxt = (document.getElementById('mapa-inp-origem')?.value || appState.viagemAtual.origem || '').trim();
+            const destinoTxt = (document.getElementById('mapa-inp-destino')?.value || appState.viagemAtual.destino || '').trim();
+            const lblKm = document.getElementById('status-calc-km');
 
-            if (!origemTxt || !destinoTxt) {
-                mostrarToast('Preencha a Origem e o Destino para calcular a rota.', 'alerta');
+            if (!origemTxt || !destinoTxt || origemTxt === 'Origem' || destinoTxt === 'Destino') {
+                if (lblKm) lblKm.textContent = '';
                 return;
             }
 
             const btn = document.getElementById('btn-calcular-rota-mapa');
-            btn.disabled = true;
-            btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Traçando Rota...`;
-            lucide.createIcons();
+            if (btn) {
+                btn.disabled = true;
+                btn.innerHTML = `<i data-lucide="loader-2" class="w-5 h-5 animate-spin"></i> Calculando Rota...`;
+                lucide.createIcons();
+            }
 
             try {
                 let pOrig = null;
@@ -2740,12 +3026,9 @@
                     pDest = await geocodificarEndereco(destinoTxt);
                 }
 
-                if (!pOrig) {
-                    mostrarToast('Não foi possível localizar a Origem no mapa.', 'alerta');
-                    return;
-                }
-                if (!pDest) {
-                    mostrarToast('Não foi possível localizar o Destino no mapa.', 'alerta');
+                if (!pOrig || !pDest) {
+                    if (lblKm) lblKm.textContent = '';
+                    if (notificar) mostrarToast('Não foi possível localizar um dos endereços no mapa.', 'alerta');
                     return;
                 }
 
@@ -2765,12 +3048,11 @@
                 }
 
                 const rota = dadosRota.routes[0];
-                const distanciaKm = Math.round(rota.distance / 1000);
-                // Caminhão pesado roda em média 22% mais devagar que carro de passeio
+                const distanciaKm = Math.max(1, Math.round(rota.distance / 1000));
                 const tempoCaminhaoSeg = Math.round(rota.duration * 1.22);
                 appState.gps.tempoEstimadoSeg = tempoCaminhaoSeg;
 
-                // Atualiza distância na calculadora de frete
+                // Atualiza distância automaticamente em todos os módulos
                 appState.viagemAtual.origem = origemTxt;
                 appState.viagemAtual.destino = destinoTxt;
                 appState.viagemAtual.distancia = distanciaKm;
@@ -2804,71 +3086,157 @@
                 }
 
                 recalcularTudo();
-                mostrarToast(`Rota calculada: ${distanciaKm.toLocaleString('pt-BR')} km enviados para o Frete!`);
+                if (lblKm) lblKm.textContent = '✓ Auto-calculado';
+                if (notificar) {
+                    mostrarToast(`Distância calculada automaticamente: ${distanciaKm.toLocaleString('pt-BR')} km!`);
+                }
             } catch (err) {
-                mostrarToast(err.message || 'Erro ao traçar rota.', 'alerta');
+                if (lblKm) lblKm.textContent = '';
+                if (notificar) mostrarToast(err.message || 'Erro ao traçar rota.', 'alerta');
             } finally {
-                btn.disabled = false;
-                btn.innerHTML = `<i data-lucide="route" class="w-5 h-5 stroke-[2.5]"></i> Calcular Rota & Distância`;
-                lucide.createIcons();
+                if (btn) {
+                    btn.disabled = false;
+                    btn.innerHTML = `<i data-lucide="route" class="w-5 h-5 stroke-[2.5]"></i> Recalcular Rota & Distância`;
+                    lucide.createIcons();
+                }
             }
         };
 
-        window.abrirGoogleMapsNavegacao = function() {
-            const v = appState.viagemAtual;
-            const destino = (document.getElementById('mapa-inp-destino')?.value || v.destino || '').trim();
-            const origem = (document.getElementById('mapa-inp-origem')?.value || v.origem || '').trim();
+        // ==================== (b) CORREÇÃO DEFINITIVA: ABRIR ROTA NO GOOGLE MAPS ====================
+        function abrirLinkExternoSeguro(url) {
+            const win = window.open(url, '_blank', 'noopener,noreferrer');
+            if (!win || win.closed || typeof win.closed === 'undefined') {
+                // Fallback caso bloqueador de pop-up intercepte em navegadores móveis
+                const a = document.createElement('a');
+                a.href = url;
+                a.target = '_blank';
+                a.rel = 'noopener noreferrer';
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            }
+        }
 
-            if (!destino) {
-                mostrarToast('Informe o Destino antes de iniciar a navegação.', 'alerta');
+        window.abrirGoogleMapsNavegacao = async function() {
+            const v = appState.viagemAtual;
+            const destinoTxt = (document.getElementById('mapa-inp-destino')?.value || document.getElementById('inp-destino')?.value || v.destino || '').trim();
+            const origemTxt = (document.getElementById('mapa-inp-origem')?.value || document.getElementById('inp-origem')?.value || v.origem || '').trim();
+
+            if (!destinoTxt && !(appState.gps.destLat && appState.gps.destLon)) {
+                mostrarToast('Informe o Destino antes de iniciar o trajeto no Google Maps.', 'alerta');
                 mudarAba('mapa');
                 return;
             }
 
-            let url = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(destino)}&travelmode=driving&dir_action=navigate`;
-            if (appState.gps.latAtual && appState.gps.lonAtual && (!origem || origem === appState.gps.enderecoAtual)) {
-                url += `&origin=${appState.gps.latAtual},${appState.gps.lonAtual}`;
-            } else if (origem) {
-                url += `&origin=${encodeURIComponent(origem)}`;
+            // Garante coordenadas do destino se ainda não existirem para abertura exata do trajeto
+            if (!(appState.gps.destLat && appState.gps.destLon) && destinoTxt) {
+                try {
+                    const geoDest = await geocodificarEndereco(destinoTxt);
+                    if (geoDest) {
+                        appState.gps.destLat = geoDest.lat;
+                        appState.gps.destLon = geoDest.lon;
+                    }
+                } catch (e) { /* prossegue com texto */ }
             }
 
-            if (v.evitarPedagio) {
-                url += `&avoid=tolls`;
+            const destParam = (appState.gps.destLat && appState.gps.destLon)
+                ? `${appState.gps.destLat},${appState.gps.destLon}`
+                : (destinoTxt.toLowerCase().includes('brasil') ? destinoTxt : `${destinoTxt}, Brasil`);
+
+            let origParam = '';
+            if (appState.gps.latAtual && appState.gps.lonAtual && (!origemTxt || origemTxt === appState.gps.enderecoAtual)) {
+                origParam = `${appState.gps.latAtual},${appState.gps.lonAtual}`;
+            } else if (appState.gps.origLat && appState.gps.origLon) {
+                origParam = `${appState.gps.origLat},${appState.gps.origLon}`;
+            } else if (origemTxt && origemTxt !== 'Origem') {
+                origParam = origemTxt.toLowerCase().includes('brasil') ? origemTxt : `${origemTxt}, Brasil`;
             }
 
-            window.open(url, '_blank', 'noopener,noreferrer');
+            // URL oficial universal Google Maps Directions API v1 (abre app Android/iOS ou Web sem conflito)
+            const params = new URLSearchParams();
+            params.set('api', '1');
+            if (origParam) params.set('origin', origParam);
+            params.set('destination', destParam);
+            params.set('travelmode', 'driving');
+            params.set('dir_action', 'navigate');
+            if (v.evitarPedagio) params.set('avoid', 'tolls');
+
+            const urlMaps = `https://www.google.com/maps/dir/?${params.toString()}`;
+            mostrarToast('Abrindo trajeto no Google Maps...');
+            abrirLinkExternoSeguro(urlMaps);
         };
 
-        window.abrirWazeNavegacao = function() {
+        // ==================== (c) CORREÇÃO DEFINITIVA: DETECÇÃO E ABERTURA NO WAZE ====================
+        window.abrirWazeNavegacao = async function() {
             const v = appState.viagemAtual;
-            const destino = (document.getElementById('mapa-inp-destino')?.value || v.destino || '').trim();
+            const destinoTxt = (document.getElementById('mapa-inp-destino')?.value || document.getElementById('inp-destino')?.value || v.destino || '').trim();
 
-            if (!destino && !(appState.gps.destLat && appState.gps.destLon)) {
-                mostrarToast('Informe o Destino antes de abrir o Waze.', 'alerta');
+            if (!destinoTxt && !(appState.gps.destLat && appState.gps.destLon)) {
+                mostrarToast('Informe o Destino antes de iniciar o trajeto no Waze.', 'alerta');
                 mudarAba('mapa');
                 return;
             }
 
-            let url = 'https://waze.com/ul?navigate=yes';
+            // Geocodifica o destino caso não haja latitude/longitude (o Waze exige 'll=' para iniciar navegação imediata)
+            if (!(appState.gps.destLat && appState.gps.destLon) && destinoTxt) {
+                mostrarToast('Localizando destino para o Waze...');
+                try {
+                    const geoDest = await geocodificarEndereco(destinoTxt);
+                    if (geoDest) {
+                        appState.gps.destLat = geoDest.lat;
+                        appState.gps.destLon = geoDest.lon;
+                        salvarDadosLocalStorage();
+                    }
+                } catch (e) { /* usa texto como fallback */ }
+            }
+
+            const queryParams = new URLSearchParams();
             if (appState.gps.destLat && appState.gps.destLon) {
-                url += `&ll=${appState.gps.destLat},${appState.gps.destLon}`;
+                queryParams.set('ll', `${appState.gps.destLat},${appState.gps.destLon}`);
             } else {
-                url += `&q=${encodeURIComponent(destino)}`;
+                queryParams.set('q', destinoTxt.toLowerCase().includes('brasil') ? destinoTxt : `${destinoTxt}, Brasil`);
             }
-
+            queryParams.set('navigate', 'yes');
             if (v.evitarPedagio) {
-                url += `&avoid_tolls=true`;
+                queryParams.set('avoid_tolls', 'true');
             }
 
-            window.open(url, '_blank', 'noopener,noreferrer');
+            const queryString = queryParams.toString();
+            const isMobile = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent);
+            const urlAppNativo = `waze://?${queryString}`;
+            const urlUniversalWeb = `https://ul.waze.com/ul?${queryString}`;
+
+            if (isMobile) {
+                // Tenta invocar diretamente o app Waze instalado no smartphone (waze://)
+                // e aciona fallback automático para ul.waze.com se o app não interceptar em 1.6s
+                let appAbriu = false;
+                const onVisibilityChange = () => {
+                    if (document.hidden) appAbriu = true;
+                };
+                document.addEventListener('visibilitychange', onVisibilityChange, { once: true });
+
+                mostrarToast('Detectando aplicativo Waze instalado...');
+                window.location.href = urlAppNativo;
+
+                setTimeout(() => {
+                    document.removeEventListener('visibilitychange', onVisibilityChange);
+                    if (!appAbriu) {
+                        abrirLinkExternoSeguro(urlUniversalWeb);
+                    }
+                }, 1600);
+            } else {
+                // No desktop/Windows abre o Waze Live Map Universal
+                mostrarToast('Abrindo rota no Waze...');
+                abrirLinkExternoSeguro(urlUniversalWeb);
+            }
         };
 
         window.buscarPontoApoioMaps = function(termo) {
-            let url = `https://www.google.com/maps/search/${encodeURIComponent(termo)}`;
+            let url = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(termo)}`;
             if (appState.gps.latAtual && appState.gps.lonAtual) {
-                url += `/@${appState.gps.latAtual},${appState.gps.lonAtual},13z`;
+                url = `https://www.google.com/maps/search/${encodeURIComponent(termo)}/@${appState.gps.latAtual},${appState.gps.lonAtual},13z`;
             }
-            window.open(url, '_blank', 'noopener,noreferrer');
+            abrirLinkExternoSeguro(url);
         };
 
         window.compartilharPosicaoWhatsApp = function() {
@@ -2950,16 +3318,28 @@
                 if (el) {
                     el.addEventListener('input', () => {
                         lerInputsCalculadora();
-                        if (id === 'inp-origem' && document.getElementById('mapa-inp-origem')) {
-                            document.getElementById('mapa-inp-origem').value = el.value;
+                        if (id === 'inp-origem') {
+                            if (document.getElementById('mapa-inp-origem')) document.getElementById('mapa-inp-origem').value = el.value;
+                            appState.gps.origLat = null;
+                            appState.gps.origLon = null;
                         }
-                        if (id === 'inp-destino' && document.getElementById('mapa-inp-destino')) {
-                            document.getElementById('mapa-inp-destino').value = el.value;
+                        if (id === 'inp-destino') {
+                            if (document.getElementById('mapa-inp-destino')) document.getElementById('mapa-inp-destino').value = el.value;
                             appState.gps.destLat = null;
                             appState.gps.destLon = null;
                         }
                         recalcularTudo();
                     });
+
+                    // Dispara cálculo automático de KM quando o usuário conclui a digitação de origem ou destino
+                    if (id === 'inp-origem' || id === 'inp-destino') {
+                        el.addEventListener('change', () => {
+                            if (appState.viagemAtual.origem.length >= 3 && appState.viagemAtual.destino.length >= 3 &&
+                                appState.viagemAtual.origem !== 'Origem' && appState.viagemAtual.destino !== 'Destino') {
+                                agendarCalculoAutomaticoRota(true);
+                            }
+                        });
+                    }
                 }
             });
 
@@ -3091,14 +3471,14 @@
             const elLucro = document.getElementById('dash-lucro-liquido');
             elLucro.textContent = formatarMoeda(m.lucroLiquido);
             elLucro.className = m.lucroLiquido >= 0 
-                ? 'font-mono text-3xl sm:text-4xl font-extrabold text-emerald-400 mt-2 tracking-tight'
-                : 'font-mono text-3xl sm:text-4xl font-extrabold text-rose-500 mt-2 tracking-tight';
+                ? 'font-mono text-2xl sm:text-4xl font-extrabold text-emerald-400 mt-2 tracking-tight'
+                : 'font-mono text-2xl sm:text-4xl font-extrabold text-rose-500 mt-2 tracking-tight';
 
             const elBadgeMargem = document.getElementById('dash-badge-margem');
             elBadgeMargem.textContent = `${m.margemLucro.toFixed(1)}% margem`;
             elBadgeMargem.className = m.margemLucro >= 20
-                ? 'px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-sm font-bold'
-                : 'px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-mono text-sm font-bold';
+                ? 'px-3 py-1.5 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 font-mono text-xs sm:text-sm font-bold'
+                : 'px-3 py-1.5 rounded-xl bg-amber-500/15 border border-amber-500/30 text-amber-400 font-mono text-xs sm:text-sm font-bold';
 
             document.getElementById('dash-frete-bruto').textContent = formatarMoeda(m.receitaBruta);
             document.getElementById('dash-custo-total').textContent = formatarMoeda(m.custoTotal);
@@ -3149,11 +3529,16 @@
         };
 
         window.limparCalculadora = function() {
+            cancelarEdicaoViagem(false);
             appState.viagemAtual = {
                 ...appState.viagemAtual,
                 origem: '', destino: '', distancia: 0, pedagio: 0,
                 freteBruto: 0, pesoTon: 0, valorTon: 0
             };
+            appState.gps.origLat = null;
+            appState.gps.origLon = null;
+            appState.gps.destLat = null;
+            appState.gps.destLon = null;
             preencherInputsCalculadora();
             recalcularTudo();
             mostrarToast('Campos limpos para nova simulação.');
@@ -3171,10 +3556,12 @@
                 return;
             }
 
-            const horaFormatada = new Date().toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
+            const agora = Date.now();
+            const horaFormatada = new Date(agora).toLocaleTimeString('pt-BR', { hour: '2-digit', minute: '2-digit' });
 
             appState.despesas.unshift({
-                id: Date.now(),
+                id: agora,
+                updatedAt: agora,
                 categoria,
                 valor,
                 litros: categoria === 'Abastecimento' ? litros : 0,
@@ -3213,16 +3600,16 @@
             }
 
             container.innerHTML = appState.despesas.map(d => `
-                <div class="flex items-center justify-between bg-cabine-950 p-3.5 rounded-2xl border border-cabine-800">
-                    <div class="pr-2">
-                        <div class="flex items-center gap-2">
-                            <span class="font-bold text-sm text-white">${d.categoria}</span>
+                <div class="flex items-center justify-between bg-cabine-950 p-3.5 rounded-2xl border border-cabine-800 gap-2">
+                    <div class="pr-2 min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-bold text-sm text-white truncate">${d.categoria}</span>
                             ${d.litros > 0 ? `<span class="text-xs font-mono bg-ambar-500/20 text-ambar-400 px-2 py-0.5 rounded-md">${d.litros}L</span>` : ''}
                         </div>
-                        <p class="text-xs text-slate-400 mt-0.5">${d.obs} • ${d.data}</p>
+                        <p class="text-xs text-slate-400 mt-0.5 truncate">${d.obs} • ${d.data}</p>
                     </div>
-                    <div class="flex items-center gap-3 shrink-0">
-                        <span class="font-mono font-bold text-rose-400 text-sm sm:text-base">- ${formatarMoeda(d.valor)}</span>
+                    <div class="flex items-center gap-2 sm:gap-3 shrink-0">
+                        <span class="font-mono font-bold text-rose-400 text-xs sm:text-base">- ${formatarMoeda(d.valor)}</span>
                         <button onclick="removerDespesa(${d.id})" class="p-2 rounded-xl bg-cabine-900 hover:bg-rose-950 text-slate-400 hover:text-rose-400 transition" title="Excluir">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
@@ -3415,7 +3802,7 @@
             lucide.createIcons();
         }
 
-        // ==================== HISTÓRICO DE VIAGENS & EXPORTAÇÃO ====================
+        // ==================== (d) HISTÓRICO DE VIAGENS: SALVAR, EDITAR & INCLUIR COMO TRAJETO ====================
         window.salvarViagemHistorico = function() {
             lerInputsCalculadora();
             const v = appState.viagemAtual;
@@ -3426,13 +3813,32 @@
                 return;
             }
 
+            const agora = Date.now();
             const registro = {
-                id: Date.now(),
-                data: new Date().toLocaleDateString('pt-BR'),
+                id: idViagemEmEdicao || agora,
+                updatedAt: agora,
+                data: idViagemEmEdicao
+                    ? (appState.historico.find(item => item.id === idViagemEmEdicao)?.data || new Date().toLocaleDateString('pt-BR'))
+                    : new Date().toLocaleDateString('pt-BR'),
                 origem: v.origem,
                 destino: v.destino,
                 distancia: v.distancia,
                 eixos: v.eixos,
+                consumo: v.consumo,
+                precoDiesel: v.precoDiesel,
+                pedagio: v.pedagio,
+                comissao: v.comissao,
+                desgasteKm: v.desgasteKm,
+                modoFrete: v.modoFrete,
+                freteBruto: v.freteBruto,
+                pesoTon: v.pesoTon,
+                valorTon: v.valorTon,
+                margemAlvo: v.margemAlvo,
+                evitarPedagio: !!v.evitarPedagio,
+                origLat: appState.gps.origLat,
+                origLon: appState.gps.origLon,
+                destLat: appState.gps.destLat,
+                destLon: appState.gps.destLon,
                 receitaBruta: m.receitaBruta,
                 custoTotal: m.custoTotal,
                 lucroLiquido: m.lucroLiquido,
@@ -3442,14 +3848,103 @@
                 totalPedagio: m.totalPedagio
             };
 
-            appState.historico.unshift(registro);
+            if (idViagemEmEdicao) {
+                const idx = appState.historico.findIndex(item => item.id === idViagemEmEdicao);
+                if (idx >= 0) {
+                    appState.historico[idx] = registro;
+                } else {
+                    appState.historico.unshift(registro);
+                }
+                cancelarEdicaoViagem(false);
+                mostrarToast('Viagem salva atualizada com sucesso!');
+            } else {
+                appState.historico.unshift(registro);
+                mostrarToast('Viagem salva no histórico com sucesso!');
+            }
+
             salvarDadosLocalStorage();
             renderizarHistorico();
-            mostrarToast('Viagem salva no histórico com sucesso!');
             mudarAba('historico');
         };
 
+        function aplicarRegistroAoTrajetoAtual(h) {
+            appState.viagemAtual = {
+                ...appState.viagemAtual,
+                origem: h.origem || 'Origem',
+                destino: h.destino || 'Destino',
+                distancia: parseFloat(h.distancia) || 0,
+                eixos: parseInt(h.eixos) || 6,
+                consumo: h.consumo !== undefined ? parseFloat(h.consumo) : appState.viagemAtual.consumo,
+                precoDiesel: h.precoDiesel !== undefined ? parseFloat(h.precoDiesel) : appState.viagemAtual.precoDiesel,
+                pedagio: h.pedagio !== undefined ? parseFloat(h.pedagio) : (parseFloat(h.totalPedagio) || 0),
+                comissao: h.comissao !== undefined ? parseFloat(h.comissao) : 0,
+                desgasteKm: h.desgasteKm !== undefined ? parseFloat(h.desgasteKm) : 0.85,
+                modoFrete: h.modoFrete || 'fechado',
+                freteBruto: h.freteBruto !== undefined ? parseFloat(h.freteBruto) : (parseFloat(h.receitaBruta) || 0),
+                pesoTon: h.pesoTon !== undefined ? parseFloat(h.pesoTon) : 32,
+                valorTon: h.valorTon !== undefined ? parseFloat(h.valorTon) : 0,
+                margemAlvo: h.margemAlvo !== undefined ? parseFloat(h.margemAlvo) : 35,
+                evitarPedagio: !!h.evitarPedagio
+            };
+
+            appState.gps.origLat = h.origLat || null;
+            appState.gps.origLon = h.origLon || null;
+            appState.gps.destLat = h.destLat || null;
+            appState.gps.destLon = h.destLon || null;
+
+            preencherInputsCalculadora();
+            recalcularTudo();
+        }
+
+        window.incluirViagemComoTrajeto = function(id) {
+            const h = appState.historico.find(item => item.id === id);
+            if (!h) return;
+
+            cancelarEdicaoViagem(false);
+            aplicarRegistroAoTrajetoAtual(h);
+            mudarAba('mapa');
+            setTimeout(() => {
+                calcularRotaCompleta(false);
+            }, 250);
+            mostrarToast(`Trajeto "${h.origem} ➔ ${h.destino}" ativado na cabine!`);
+        };
+
+        window.editarViagemHistorico = function(id) {
+            const h = appState.historico.find(item => item.id === id);
+            if (!h) return;
+
+            idViagemEmEdicao = h.id;
+            aplicarRegistroAoTrajetoAtual(h);
+
+            const banner = document.getElementById('banner-edicao-viagem');
+            const lblRota = document.getElementById('lbl-edicao-rota');
+            const btnSalvar = document.getElementById('btn-salvar-viagem-hist');
+
+            if (banner) banner.classList.remove('hidden');
+            if (lblRota) lblRota.textContent = `${h.origem} ➔ ${h.destino}`;
+            if (btnSalvar) {
+                btnSalvar.innerHTML = `<i data-lucide="check-circle-2" class="w-5 h-5 stroke-[2.5]"></i> Salvar Alterações da Viagem`;
+            }
+
+            mudarAba('frete');
+            lucide.createIcons();
+            mostrarToast('Viagem carregada para edição.');
+        };
+
+        window.cancelarEdicaoViagem = function(notificar = true) {
+            idViagemEmEdicao = null;
+            const banner = document.getElementById('banner-edicao-viagem');
+            const btnSalvar = document.getElementById('btn-salvar-viagem-hist');
+            if (banner) banner.classList.add('hidden');
+            if (btnSalvar) {
+                btnSalvar.innerHTML = `<i data-lucide="save" class="w-5 h-5 stroke-[2.5]"></i> Salvar Viagem no Histórico`;
+                lucide.createIcons();
+            }
+            if (notificar) mostrarToast('Edição cancelada.');
+        };
+
         window.excluirViagemHistorico = function(id) {
+            if (idViagemEmEdicao === id) cancelarEdicaoViagem(false);
             appState.historico = appState.historico.filter(h => h.id !== id);
             salvarDadosLocalStorage();
             renderizarHistorico();
@@ -3473,37 +3968,48 @@
             }
 
             container.innerHTML = appState.historico.map(h => `
-                <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-5 space-y-4">
+                <div class="bg-cabine-900 border border-cabine-800 rounded-3xl p-4 sm:p-5 space-y-4">
                     <div class="flex justify-between items-start gap-2">
-                        <div>
+                        <div class="min-w-0">
                             <span class="text-xs font-mono text-slate-400">${h.data} • ${h.distancia} km (${h.eixos} eixos)</span>
-                            <h3 class="font-bold text-base text-white mt-0.5 flex items-center gap-1.5">
-                                ${h.origem} <i data-lucide="arrow-right" class="w-4 h-4 text-ambar-400"></i> ${h.destino}
+                            <h3 class="font-bold text-sm sm:text-base text-white mt-0.5 flex flex-wrap items-center gap-1.5">
+                                <span class="truncate">${h.origem}</span>
+                                <i data-lucide="arrow-right" class="w-4 h-4 text-ambar-400 shrink-0"></i>
+                                <span class="truncate">${h.destino}</span>
                             </h3>
                         </div>
-                        <button onclick="excluirViagemHistorico(${h.id})" class="p-2 rounded-xl bg-cabine-950 text-slate-400 hover:text-rose-400 transition">
+                        <button onclick="excluirViagemHistorico(${h.id})" class="p-2 rounded-xl bg-cabine-950 text-slate-400 hover:text-rose-400 shrink-0 transition" title="Excluir viagem">
                             <i data-lucide="trash-2" class="w-4 h-4"></i>
                         </button>
                     </div>
 
                     <div class="grid grid-cols-3 gap-2 bg-cabine-950 p-3 rounded-2xl border border-cabine-800 text-center">
                         <div>
-                            <span class="text-[11px] text-slate-400 block">Frete Bruto</span>
+                            <span class="text-[10px] sm:text-[11px] text-slate-400 block">Frete Bruto</span>
                             <span class="font-mono text-xs sm:text-sm font-bold text-white">${formatarMoeda(h.receitaBruta)}</span>
                         </div>
                         <div>
-                            <span class="text-[11px] text-slate-400 block">Custos</span>
+                            <span class="text-[10px] sm:text-[11px] text-slate-400 block">Custos</span>
                             <span class="font-mono text-xs sm:text-sm font-bold text-rose-400">${formatarMoeda(h.custoTotal)}</span>
                         </div>
                         <div>
-                            <span class="text-[11px] text-slate-400 block">Lucro Líquido</span>
+                            <span class="text-[10px] sm:text-[11px] text-slate-400 block">Lucro Líquido</span>
                             <span class="font-mono text-xs sm:text-sm font-bold ${h.lucroLiquido >= 0 ? 'text-emerald-400' : 'text-rose-500'}">${formatarMoeda(h.lucroLiquido)}</span>
                         </div>
                     </div>
 
-                    <button onclick="copiarResumoWhatsApp(${h.id})" class="w-full py-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center justify-center gap-2 transition active:scale-95">
-                        <i data-lucide="share-2" class="w-4 h-4"></i> Copiar Resumo para WhatsApp
-                    </button>
+                    <!-- Botões de Ação: Incluir como Trajeto, Editar e Compartilhar -->
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-2.5">
+                        <button onclick="incluirViagemComoTrajeto(${h.id})" class="py-3 px-3 rounded-xl btn-accent font-extrabold text-xs flex items-center justify-center gap-1.5 shadow-md transition active:scale-95">
+                            <i data-lucide="navigation" class="w-4 h-4 shrink-0"></i> Usar como Trajeto
+                        </button>
+                        <button onclick="editarViagemHistorico(${h.id})" class="py-3 px-3 rounded-xl bg-sky-500/20 hover:bg-sky-500/30 border border-sky-500/40 text-sky-400 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                            <i data-lucide="edit-3" class="w-4 h-4 shrink-0"></i> Editar Viagem
+                        </button>
+                        <button onclick="copiarResumoWhatsApp(${h.id})" class="py-3 px-3 rounded-xl bg-emerald-600/20 hover:bg-emerald-600/30 border border-emerald-500/30 text-emerald-400 font-bold text-xs flex items-center justify-center gap-1.5 transition active:scale-95">
+                            <i data-lucide="share-2" class="w-4 h-4 shrink-0"></i> Resumo WhatsApp
+                        </button>
+                    </div>
                 </div>
             `).join('');
             lucide.createIcons();
@@ -3547,7 +4053,7 @@
             document.body.appendChild(link);
             link.click();
             document.body.removeChild(link);
-            mostrarToast('Arquivo CSV baixado com sucesso!');
+            mostrarToast('Arquivo CSV exportado com sucesso!');
         };
 
     })();
